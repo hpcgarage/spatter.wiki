@@ -6,8 +6,9 @@ To be updated.
 ## Current trace input format for Spatter
 Currently we use a basic pattern for trace inputs to Spatter. 
 
-The first line of the file has one numbers: 
+The first line of the file has one number: 
 1) num_instructions - the number of specific instructions where each instruction corresponds to a pattern of accesses.
+
 The next lines of the file have values for each instruction:
 1) Gather (0) or Scatter (1) 
 2) data_type_size_bytes - a per-instruction value for data type sizes; the default is 8 bytes for doubles
