@@ -6,17 +6,21 @@ To be updated.
 ## Current trace input format for Spatter
 Currently we use a basic pattern for trace inputs to Spatter. 
 
-# The first line of the file has two numbers: 
-1) num_instructions - the number of specific instructions where each instruction corresponds to a pattern of accesses. 
-2) data_type_size_bytes - a global value for data type sizes; the default is 8 bytes for doubles
-# The instruction lines (following the first line) are 
-#    gather (0) / scatter (1), count (number of times instruction shows up), percent (frequency within a measured segment, gets reweighted to 100% if values are truncated) length ( deltas[] (deltas between elements)
-# The first line after the instructions has one number, the number of patterns. The first 
-# number after the count and percentage on every line of patterns is the length of each pattern
+The first line of the file has one numbers: 
+1) num_instructions - the number of specific instructions where each instruction corresponds to a pattern of accesses.
+The next lines of the file have values for each instruction:
+1) Gather (0) or Scatter (1) 
+2) data_type_size_bytes - a per-instruction value for data type sizes; the default is 8 bytes for doubles
+3) count - number of times instruction shows up
+4) percent - frequency within a measured segment, gets reweighted to 100% if values are truncated
+5) length - number of elements in the instruction pattern. 
+6) deltas - delta between each element access index in the instruction pattern
 
-# Read in five instructions each using 8 Byte data types.
-
+Sample Input Trace Configuration:
 ```
+# Read in five instructions
+5
+#Scatter instruction with 8B data types, 24.45% of the total S/G execution, 16 elements in the instruction pattern,  16 specific element indices
 1 8 961833 24.4548 16 192 192 192 192 192 192 192 192 192 192 192 192 192 192 192
 0 8 865812 22.0134 16 192 192 192 192 192 192 192 192 192 192 192 192 192 192 192
 0 8 763936 19.4232 16 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
@@ -25,7 +29,7 @@ Currently we use a basic pattern for trace inputs to Spatter.
 1 4 574650 14.6106 16 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
 ```
 
-Visualized as an array for the first instruction, this means we are accessing 16 different elements where each element starts at 192 Bytes divided by the data type lengh, in this case 8 byte doubles.
+Understanding delta values: Visualized as an array for the first instruction, this means we are accessing 16 different elements where each element starts at 192 Bytes divided by the data type lengh, in this case 8 byte doubles.
 ```
 a[0] = 1.0
 a[192/8] = 2.0
