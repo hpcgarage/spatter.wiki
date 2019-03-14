@@ -21,11 +21,12 @@ Sample Input Trace Configuration:
 ```
 # Read in five instructions
 5
-#Scatter instruction with 8B data types, 24.45% of the total S/G execution, 16 elements in the instruction pattern,  16 specific element indices
+#Scatter instruction with 8B data types, 24.45% of the total S/G execution, 16 elements in the instruction pattern,  16 element deltas
 1 8 961833 24.4548 16 192 192 192 192 192 192 192 192 192 192 192 192 192 192 192
 0 8 865812 22.0134 16 192 192 192 192 192 192 192 192 192 192 192 192 192 192 192
 0 8 763936 19.4232 16 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
 #Note that the second element indicates that 4 Byte data types are used for this instruction
+#Gather instruction with 4B data types, 15.61% of the total S/G execution, 16 elements in the instruction pattern, 8 element deltas
 0 4 613848 15.6072 16 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8
 1 4 574650 14.6106 16 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64
 ```
