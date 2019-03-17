@@ -7,3 +7,7 @@ Adding a new backend:
 2) Create a new "backend" folder using an existing folder as a template. Right now, these are all at the top-level: `<spatter_toplevel>$cp -rf openmp serial`
 3) Rename the kernel files and edit them to add your new accelerator kernels for Scatter and Gather: `mv openmp-kernels.c serial-kernels.c'.
 4) Add any supporting code for allocating device memory and setup/teardown mechanisms to <backend>/<yourdevice-backend.h/c>. As an example CUDA setup/teardown code resides in `cuda/cuda-backend.h/c`.
+5) Update the main header portion of main.c to add your backend's header files and supporting headers like cuda.h or omp.h.
+6) Add your new backend's initialization code under "Initialization" section in main.c
+7) 
+6) Add a new function for your backend into src/backend-support-tests.c to allow the main benchmark to easily check if your backend is enabled and compiled.
