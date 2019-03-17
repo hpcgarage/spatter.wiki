@@ -4,4 +4,6 @@ Spatter is a relatively simple benchmark suite, at least from a kernel standpoin
 
 Adding a new backend:
 1) Fork the Spatter repo and create a new feature branch on your local repo `git clone <myspatterfork.git> && git checkout -b serial`
-2) Create a new "backends" folder using an existing folder as a template. Right now, these are all at the top-level: `cp -rf openmp serial`
+2) Create a new "backend" folder using an existing folder as a template. Right now, these are all at the top-level: `<spatter_toplevel>$cp -rf openmp serial`
+3) Rename the kernel files and edit them to add your new accelerator kernels for Scatter and Gather: `mv openmp-kernels.c serial-kernels.c'.
+4) Add any supporting code for allocating device memory and setup/teardown mechanisms to <backend>/<yourdevice-backend.h/c>. As an example CUDA setup/teardown code resides in `cuda/cuda-backend.h/c`.
