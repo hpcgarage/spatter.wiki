@@ -9,5 +9,6 @@ Adding a new backend:
 4) Add any supporting code for allocating device memory and setup/teardown mechanisms to <backend>/<yourdevice-backend.h/c>. As an example CUDA setup/teardown code resides in `cuda/cuda-backend.h/c`.
 5) Update the main header portion of main.c to add your backend's header files and supporting headers like cuda.h or omp.h.
 6) Add your new backend's initialization code under "Initialization" section in main.c
-7) 
-6) Add a new function for your backend into src/backend-support-tests.c to allow the main benchmark to easily check if your backend is enabled and compiled.
+7) Update the "Benchmark execution" section of code under main.c with ifdefs for your specific backend. 
+8) Add a new function for your backend into src/backend-support-tests.c to allow the main benchmark to easily check if your backend is enabled and compiled.
+9) Add a new configure script to build your particular backend. These scripts are labeled as "configure_<compiler>_<platform>_<backend>"
