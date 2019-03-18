@@ -3,6 +3,9 @@ Ideally, to accurately represent realistic scatter/gather workloads we want to b
 ## How do I generate these traces?
 To be updated.
 
+## What do we mean by traces versus patterns?
+A pattern is a particular type of scatter/gather operation and its related metadata. A trace includes a stream of patterns and their ordering.
+
 ## Current trace input format for Spatter
 Currently we use a basic pattern for trace inputs to Spatter. 
 
