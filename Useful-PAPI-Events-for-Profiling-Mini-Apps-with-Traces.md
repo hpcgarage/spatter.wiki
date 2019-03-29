@@ -24,4 +24,5 @@ Scalar load count
 * PAPI_LD_INS - total load instructions
 
 S/G instruction count
-* TBD
+* PAPI_VEC_SP - single-precision vector instructions
+* PAPI_VEC_DP - double-precision vector instructions
