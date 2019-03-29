@@ -26,3 +26,8 @@ Scalar load count
 S/G instruction count
 * PAPI_VEC_SP - single-precision vector instructions
 * PAPI_VEC_DP - double-precision vector instructions
+
+
+## Likwid arch-specific counters
+
+[Skylake](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP)
