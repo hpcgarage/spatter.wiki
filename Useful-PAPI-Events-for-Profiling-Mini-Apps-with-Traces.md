@@ -30,4 +30,5 @@ S/G instruction count
 
 ## Likwid arch-specific counters
 
+[Broadwell](https://github.com/RRZE-HPC/likwid/wiki/BroadwellEP)
 [Skylake](https://github.com/RRZE-HPC/likwid/wiki/SkylakeSP)
