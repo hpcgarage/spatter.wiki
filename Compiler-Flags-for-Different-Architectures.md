@@ -17,6 +17,12 @@ Common flags for Intel compilers with OpenMP backend:
 
 TBD - when do we use `-ffreestanding`?
 
+| Architecture | Short Name | Compiler | Flags| Notes |
+|:-----------------------------------:|:---------------:|:---------------:|:-------------------------------------------------------|----------|
+| Sandy Bridge      | SNB       | icc        | -march=sandybridge | |
+
+
+
 CSENVME = -march=skylake-avx512
 CONDESA = -march=sandybridge
 WTGPU2 = -march=broadwell
