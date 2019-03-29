@@ -11,3 +11,13 @@ Additionally:
 * Streaming loads/stores may be needed to increase performance to "peak" performance.
 
 ### STREAM flags per architecture
+
+Common flags for Intel compilers with OpenMP backend:
+`-fast -qopenmp -qopenmp-link=static -fargument-noalias`
+
+TBD - when do we use `-ffreestanding`?
+
+CSENVME = -march=skylake-avx512
+CONDESA = -march=sandybridge
+WTGPU2 = -march=broadwell
+SUPER = -march=skylake
