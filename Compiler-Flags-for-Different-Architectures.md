@@ -13,9 +13,11 @@ Additionally:
 ### STREAM flags per architecture
 
 Common flags for Intel compilers with OpenMP backend:
-`-fast -qopenmp -qopenmp-link=static -fargument-noalias`
+`-0fast -qopenmp -qopenmp-link=static -fargument-noalias`
 
 TBD - when do we use `-ffreestanding`?
+
+Note that in many cases, you can check for vectorized instructions by generating the assembly with the `-S` flag or by using `objdump -d <compiled_app>` to look at the assembly code. As mentioned in this StackOverflow [post](https://stackoverflow.com/questions/47878352/how-to-check-if-compiled-code-uses-sse-and-avx-instructions), you want to look for instructions with names like `vgatherpf0qpd`.
 
 | Architecture | Short Name | Compiler | Flags| Notes |
 |:-----------------------------------:|:---------------:|:---------------:|:-------------------------------------------------------|----------|
@@ -23,3 +25,5 @@ TBD - when do we use `-ffreestanding`?
 | Broadwell      | BDW       | icc        | -march=broadwell | |
 | Skylake      | SKL     | icc        | -march=skylake | |
 | Skylake with AVX512      | SKL     | icc        | -march=skylake-avx512 | |
+| Knight's Landing with AVX512 and MCDRAM      | KNL     | icpc        | icpc -xCOMMON-AVX512 | [Compilation notes](https://colfaxresearch.com/knl-avx512/#code:srccpuinfo)|
+| Power9     | PWR9    | codexl        |  | |
