@@ -27,3 +27,6 @@ Note that in many cases, you can check for vectorized instructions by generating
 | Skylake with AVX512      | SKL     | icc        | -march=skylake-avx512 | |
 | Knight's Landing with AVX512 and MCDRAM      | KNL     | icpc        | icpc -xCOMMON-AVX512 | [Compilation notes](https://colfaxresearch.com/knl-avx512/#code:srccpuinfo)|
 | Power9     | PWR9    | codexl        |  | Use `xlc_r` to create thread-safe version of Spatter |
+|     |     |         | -qtune=pwr9 | Tune for Power9 arch (auto tunes for arch where compiled) |
+|     |     |         | -qsimd=auto | Implied for -O3 or high opt level |
+|     |     |         | -qenablevmx | Enable vector generation |
