@@ -2,7 +2,7 @@ _Last updated: March 30th, 2019_
 
 While we eventually plan to script these selections, it is useful to understand how Spatter allocates buffer space to know the max size you can use on a specific system. 
 
-(8388608000 * 8 / 1000 / 1000 / 1000) = 67GB data moved. Total memory required would be 67 GB for the Index buffer, 67*2GB for the Source buffer, and 67 GB for the Target buffer, which is about 268 GB.
+(8388608000 * 8 / (10^9)) = 67GB data moved. Total memory required would be 67 GB for the Index buffer, 67*2GB for the Source buffer, and 67 GB for the Target buffer, which is about 268 GB.
 
 ```
 ./spatter -s [sparsity] -l [num_doubles_moved]
