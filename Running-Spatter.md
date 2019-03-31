@@ -1,4 +1,4 @@
-_Last updated: 3/30/19_
+_Last updated: March 30th, 2019_
 
 While we eventually plan to script these selections, it is useful to understand how Spatter allocates buffer space to know the max size you can use on a specific system. 
 
