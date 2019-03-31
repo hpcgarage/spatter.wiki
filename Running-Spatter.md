@@ -30,17 +30,34 @@ OPENMP GATHER COPY 0.000078 256 128 128 256 3.288206 4.932309 128 1 1 0
 ### Larger test cases and using the wrapping parameter
 Spatter can also use wrapping to perform larger scatter/gather operations. This means that the benchmark uses different different elements when going over the source buffer again, meaning the second pass over the indices may have worse alignment than the first. Wrapping is not turned on by default but can be selected for larger scatter/gather operations using the `-w` flag with a value less than or equal to the selected sparsity.
 
-Let's test the case of transferring 500 GB of data
-(8388608000 * 8 / (10^9)) = 67GB data moved. Total memory required would be 67 GB for the Index buffer, 67*2GB for the Source buffer, and 67 GB for the Target buffer, which is about 268 GB.
+Let's test the case of transferring 50 GB of data. This gather would require 200 GB of DRAM using the 4x buffer size formula from above.
 
+`(500*10^9 B) / (8 B / element) = 62,500,000,000 elements transferred.` 
+
+Now to test on a system with less than ~300 GB of RAM. 
 ```
-./spatter -s [sparsity] -l [num_doubles_moved] -w [wrap must be <= sparsity]
+#./spatter -s [sparsity] -l [num_doubles_moved] -w [wrap must be <= sparsity]
 #To test with sparsity 1/2 on 500 GB gather with wrapping factor of 2
-`./spatter -s 2 -l 8388608000 -w 2`
+#Running this benchmark on a Power9 system peaks at about ~190 GB of memory used
+$ ./spatter -s 2 -l 6250000000 -w 2 -runs 4
 Warning: No backend specified, guessing OpenMP
 Warning: Kernel unspecified, guess GATHER
 Warning: Kernel file unspecified, guessing kernels/kernels_vector.cl
 backend kernel op time source_size target_size idx_size bytes_moved usable_bandwidth actual_bandwidth omp_threads vector_len block_dim
-OPENMP GATHER COPY 23.080705 134217728000 67108864000 67108864000 134217728000 5815.148492 8722.722738 128 1 1 0
-OPENMP GATHER COPY 5.232357 134217728000 67108864000 67108864000 134217728000 25651.485157 38477.227736 128 1 1 0
+OPENMP GATHER COPY 2.249260 50000000000 50000000000 50000000000 100000000000 44459.061280 66688.591919 128 1 1 0
+OPENMP GATHER COPY 2.106428 50000000000 50000000000 50000000000 100000000000 47473.743241 71210.614862 128 1 1 0
+OPENMP GATHER COPY 2.120846 50000000000 50000000000 50000000000 100000000000 47151.000651 70726.500977 128 1 1 0
+OPENMP GATHER COPY 2.136164 50000000000 50000000000 50000000000 100000000000 46812.892604 70219.338906 128 1 1 0
+
+#Run the same test without wrapping
+#Note that performance will be better since wrapping further destroys any potential locality in an address stream
+./spatter -s 2 -l 6250000000 -runs 4
+Warning: No backend specified, guessing OpenMP
+Warning: Kernel unspecified, guess GATHER
+Warning: Kernel file unspecified, guessing kernels/kernels_vector.cl
+backend kernel op time source_size target_size idx_size bytes_moved usable_bandwidth actual_bandwidth omp_threads vector_len block_dim
+OPENMP GATHER COPY 1.659674 100000000000 50000000000 50000000000 100000000000 60252.783383 90379.175074 128 1 1 0
+OPENMP GATHER COPY 1.666801 100000000000 50000000000 50000000000 100000000000 59995.179291 89992.768937 128 1 1 0
+OPENMP GATHER COPY 1.622255 100000000000 50000000000 50000000000 100000000000 61642.605108 92463.907661 128 1 1 0
+OPENMP GATHER COPY 1.609857 100000000000 50000000000 50000000000 100000000000 62117.313324 93175.969986 128 1 1 0
 ```
