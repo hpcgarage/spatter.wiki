@@ -38,7 +38,7 @@ Now to test on a system with less than ~300 GB of RAM.
 ```
 #./spatter -s [sparsity] -l [num_doubles_moved] -w [wrap must be <= sparsity]
 #To test with sparsity 1/2 on 500 GB gather with wrapping factor of 2
-#Running this benchmark on a Power9 system peaks at about ~190 GB of memory used
+#Running this benchmark on a Power9 system peaks at about ~190 GB of memory usage via htop
 $ ./spatter -s 2 -l 6250000000 -w 2 -runs 4
 Warning: No backend specified, guessing OpenMP
 Warning: Kernel unspecified, guess GATHER
@@ -49,7 +49,7 @@ OPENMP GATHER COPY 2.106428 50000000000 50000000000 50000000000 100000000000 474
 OPENMP GATHER COPY 2.120846 50000000000 50000000000 50000000000 100000000000 47151.000651 70726.500977 128 1 1 0
 OPENMP GATHER COPY 2.136164 50000000000 50000000000 50000000000 100000000000 46812.892604 70219.338906 128 1 1 0
 
-#Run the same test without wrapping
+#Run the same test without wrapping - this test peaks at 236 GB usage via htop
 #Note that performance will be better since wrapping further destroys any potential locality in an address stream
 ./spatter -s 2 -l 6250000000 -runs 4
 Warning: No backend specified, guessing OpenMP
