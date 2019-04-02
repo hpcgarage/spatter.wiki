@@ -13,7 +13,7 @@ Adding a new backend:
 8) Add a new function for your backend into src/backend-support-tests.c and include/backend-support-tests.h to allow the main benchmark to easily check if your backend is enabled and compiled.
 9) Update src/parse-args.c and include/parse-args.h to allow checks for your new backend.
 10) Add a new configure script to build your particular backend. These scripts are labeled as "configure_<compiler>_<platform>_<backend>"
-11) Update CMakeLists.txt to add support for finding your new backend's libraries and includes.
+11) Update CMakeLists.txt to add support for finding your new backend's libraries and includes. Specifically, you need to add the flag -DUSE_<MYBACKEND> and include your new backend's files in the compilation process.
 12) Test your new branch using the configure script. 
 13) Create a new run script to run Spatter with your backend. (Copy a set of tests).
 14) Commit your new code to your branch and push to your local repository. Create a pull request for the main repo. Make requested changes from review until your code can be safely merged into the main branch.
