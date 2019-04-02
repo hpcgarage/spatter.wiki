@@ -10,7 +10,7 @@ Adding a new backend:
 5) Update the main header portion of main.c to add your backend's header files and supporting headers like cuda.h or omp.h.
 6) Add your new backend's initialization code under "Initialization" section in main.c
 7) Update the "Benchmark execution" section of code under main.c with ifdefs for your specific backend. 
-8) Add a new function for your backend into src/backend-support-tests.c to allow the main benchmark to easily check if your backend is enabled and compiled.
+8) Add a new function for your backend into src/backend-support-tests.c and include/backend-support-tests.h to allow the main benchmark to easily check if your backend is enabled and compiled.
 9) Update src/parse-args.c and include/parse-args.h to allow checks for your new backend.
 10) Add a new configure script to build your particular backend. These scripts are labeled as "configure_<compiler>_<platform>_<backend>"
 11) Update CMakeLists.txt to add support for finding your new backend's libraries and includes.
