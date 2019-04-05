@@ -30,3 +30,24 @@ Note that in many cases, you can check for vectorized instructions by generating
 |     |     |         | -qtune=pwr9 | Tune for Power9 arch (auto tunes for arch where compiled) |
 |     |     |         | -qsimd=auto | Implied for -O3 or high opt level |
 |     |     |         | -qenablevmx | Enable vector generation |
+
+### Intel-specific flags
+
+To use [HBM on KNL](https://colfaxresearch.com/knl-mcdram/#sec-3):
+```
+#Check mem settings
+numactl -H 
+#Run on NUMA mem region 1 (HBM)
+numactl --membind 1 ./run-app
+```
+
+
+### How do we know if code has been vectorized with a specific compiler?
+
+[ICC](https://software.intel.com/en-us/cpp-compiler-auto-vectorization-tutorial-generating-a-vectorization-report)
+
+Returns info on which loops were vectorized and why:
+`-qopt-report=1 -qopt-report-phase=vec`
+
+Returns info on loops that were not vectorized and why:
+`-qopt-report-phase=vec,loop -qopt-report=2`
