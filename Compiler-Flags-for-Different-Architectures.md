@@ -89,5 +89,5 @@ $armclang -O3 -S --target=aarch64-arm-none-eabi -march=armv8-a+sve -o example.s 
 
 #### [GNU](https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html#index-fopt-info-1337)
 
-`-fopt-info-missed-vec`
+`-fopt-info-missed-vec` or `-fopt-info-vec-missed=vec.miss` to print to a file
  
