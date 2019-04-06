@@ -33,6 +33,8 @@ Note that in many cases, you can check for vectorized instructions by generating
 |     |     |         | -qhot=vector | |
 | ARM TX2     | TX2    |  armclang       | -O3 -mcpu=native | Let compiler decide based on host |
 |      |   |       | -O3 -mcpu=thunderx2t99 | |
+|      |   | gcc      |  -ftree-vectorize | |
+
 
 ### Intel-specific flags
 
