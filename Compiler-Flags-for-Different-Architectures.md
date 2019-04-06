@@ -28,8 +28,9 @@ Note that in many cases, you can check for vectorized instructions by generating
 | Knight's Landing with AVX512 and MCDRAM      | KNL     | icpc        | icpc -xCOMMON-AVX512 | [Compilation notes](https://colfaxresearch.com/knl-avx512/#code:srccpuinfo)|
 | Power9     | PWR9    | codexl        |  | Use `xlc_r` to create thread-safe version of Spatter |
 |     |     |         | -qtune=pwr9 | Tune for Power9 arch (auto tunes for arch where compiled) |
-|     |     |         | -qsimd=auto | Implied for -O3 or high opt level |
+|     |     |         | -qsimd=auto | Implied for -O3 or higher opt level |
 |     |     |         | -qenablevmx | Enable vector generation |
+|     |     |         | -qhot=vector | |
 
 ### Intel-specific flags
 
@@ -51,3 +52,6 @@ Returns info on which loops were vectorized and why:
 
 Returns info on loops that were not vectorized and why:
 `-qopt-report-phase=vec,loop -qopt-report=2`
+
+[CodeXL]
+`-qreport` or `-qlist` flags can be used to generate high-order transformation (HOT) reports or print an object listing of the code.
