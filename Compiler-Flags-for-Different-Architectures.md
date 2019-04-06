@@ -59,6 +59,9 @@ Returns info on which loops were vectorized and why:
 Returns info on loops that were not vectorized and why:
 `-qopt-report-phase=vec,loop -qopt-report=2`
 
+You can also use the following high-level flag:
+`-vec-report=3`
+
 #### [CodeXL]
 
 `-qreport` or `-qlist` flags can be used to generate high-order transformation (HOT) reports or print an object listing of the code.
