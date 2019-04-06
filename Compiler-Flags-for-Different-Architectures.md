@@ -47,7 +47,7 @@ numactl --membind 1 ./run-app
 
 ### How do we know if code has been vectorized with a specific compiler?
 
-[ICC](https://software.intel.com/en-us/cpp-compiler-auto-vectorization-tutorial-generating-a-vectorization-report)
+#### [ICC](https://software.intel.com/en-us/cpp-compiler-auto-vectorization-tutorial-generating-a-vectorization-report)
 
 Returns info on which loops were vectorized and why:
 `-qopt-report=1 -qopt-report-phase=vec`
@@ -55,5 +55,33 @@ Returns info on which loops were vectorized and why:
 Returns info on loops that were not vectorized and why:
 `-qopt-report-phase=vec,loop -qopt-report=2`
 
-[CodeXL]
+#### [CodeXL]
+
 `-qreport` or `-qlist` flags can be used to generate high-order transformation (HOT) reports or print an object listing of the code.
+
+#### Armclang
+Using the ARMHPC compiler, we can also print out the vectorization report:
+`-Rpass=loop-vectorize -Rpass-analysis=loop-vectorize -Rpass-missed=loop-vectorize`
+
+As an example:
+
+`armclang -O3 -Rpass=loop-vectorize -Rpass-analysis=loop-vectorize -Rpass-missed=loop-vectorize example.c -gline-tables-only 2> vecreport.txt`
+
+Alternatively, you will need to use the armllvm-objdump with the correct disassemble flags or you can use the -S flag to generate the assembly code during compilation.
+#From the basic SVE example; ld1w and st1w are SVE instructions
+$armllvm-objdump -disassemble -mattr=+sve example &> example.dis
+#Sample output from example.dis - ld1w and st1w are both SVE instructions
+ 400898:       a0 42 48 a5     ld1w    { z0.s }, p0/z, [x21, x8, lsl #2]
+ 40089c:       c1 42 48 a5     ld1w    { z1.s }, p0/z, [x22, x8, lsl #2]
+ 4008a0:       00 04 a1 04     sub     z0.s, z0.s, z1.s
+ 4008a4:       e0 42 48 e5     st1w    { z0.s }, p0, [x23, x8, lsl #2]
+ 
+#Option 2 - generate assembly during compilation
+$armclang -O3 -S --target=aarch64-arm-none-eabi -march=armv8-a+sve -o example.s example.c
+#Sample output from example.s
+.LBB1_3:                                // =>This Inner Loop Header: Depth=1
+        ld1w    { z0.s }, p0/z, [x21, x8, lsl #2]
+        ld1w    { z1.s }, p0/z, [x22, x8, lsl #2]
+        sub     z0.s, z0.s, z1.s
+        st1w    { z0.s }, p0, [x23, x8, lsl #2]
+ 
