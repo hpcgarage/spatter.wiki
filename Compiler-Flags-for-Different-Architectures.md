@@ -84,4 +84,10 @@ $armclang -O3 -S --target=aarch64-arm-none-eabi -march=armv8-a+sve -o example.s 
         ld1w    { z1.s }, p0/z, [x22, x8, lsl #2]
         sub     z0.s, z0.s, z1.s
         st1w    { z0.s }, p0, [x23, x8, lsl #2]
+
+#### Cray Compiler - CCE
+
+#### [GNU](https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html#index-fopt-info-1337)
+
+`-fopt-info-missed-vec`
  
