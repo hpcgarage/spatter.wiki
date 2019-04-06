@@ -31,6 +31,8 @@ Note that in many cases, you can check for vectorized instructions by generating
 |     |     |         | -qsimd=auto | Implied for -O3 or higher opt level |
 |     |     |         | -qenablevmx | Enable vector generation |
 |     |     |         | -qhot=vector | |
+| ARM TX2     | TX2    |  armclang       | -O3 -mcpu=native | Let compiler decide based on host |
+|      |   |       | -O3 -mcpu=thunderx2t99 | |
 
 ### Intel-specific flags
 
