@@ -93,3 +93,6 @@ $armclang -O3 -S --target=aarch64-arm-none-eabi -march=armv8-a+sve -o example.s 
 
 `-fopt-info-missed-vec` or `-fopt-info-vec-missed=vec.miss` to print to a file
  
+#### [Clang](https://dendibakh.github.io/blog/2017/10/30/Compiler-optimization-report)
+
+`-Rpass-analysis=loop-vectorize -Rpass=loop-vectorize -Rpass-missed=loop-vectorize`
