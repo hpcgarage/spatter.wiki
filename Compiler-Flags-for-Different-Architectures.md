@@ -13,7 +13,7 @@ Additionally:
 ### STREAM flags per architecture
 
 Common flags for Intel compilers with OpenMP backend:
-`-0fast -qopenmp -qopenmp-link=static -fargument-noalias`
+`-Ofast -qopenmp -qopenmp-link=static -fargument-noalias`
 
 TBD - when do we use `-ffreestanding`?
 
