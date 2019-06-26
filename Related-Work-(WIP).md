@@ -1,0 +1,11 @@
+# Related Work
+
+This is a list of memory benchmarks which are relevant to Spatter. 
+
+[STREAM](https://www.cs.virginia.edu/stream/) [Github](https://github.com/jeffhammond/STREAM) 
+
+# Other Benchmarks
+
+This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that the authors feel have interesting memory patterns or other 
+
+[Mirovia: A Benchmarking Suite for Modern Heterogeneous Computing](https://arxiv.org/abs/1906.10347)
