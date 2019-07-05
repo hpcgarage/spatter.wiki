@@ -9,3 +9,7 @@ This is a list of memory benchmarks which are relevant to Spatter.
 This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that the authors feel have interesting memory patterns or other 
 
 [Mirovia: A Benchmarking Suite for Modern Heterogeneous Computing](https://arxiv.org/abs/1906.10347)
+
+[PolyBench: a benchmark suite of 30 numerical computations](https://github.com/Meinersbur/polybench/tree/master/polybench-code)
+
+[Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
