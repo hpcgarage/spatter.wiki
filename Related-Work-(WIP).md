@@ -10,6 +10,6 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [Mirovia: A Benchmarking Suite for Modern Heterogeneous Computing](https://arxiv.org/abs/1906.10347)
 
-[PolyBench: a benchmark suite of 30 numerical computations](https://github.com/Meinersbur/polybench/tree/master/polybench-code)
+[PolyBench: A Benchmark Suite of 30 Numerical Computations](https://github.com/Meinersbur/polybench/tree/master/polybench-code)
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
