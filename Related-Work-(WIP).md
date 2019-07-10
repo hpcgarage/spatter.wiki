@@ -15,3 +15,6 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
 
 [Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
+* Includes a variety of memory access patterns. 
+* `cachedot.f` computes a dot product
+*`striddot.f` computes a dot product but the accesses have a uniform stride (for both x and y vectors)
