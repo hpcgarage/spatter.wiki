@@ -6,13 +6,13 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 [STRIDE](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) Stride computes various linear algebra kernels and covers a lot of the same ground as Stream, while allowing for strided accesses, and even indexed accesses in one case. In the kernels below, x, y, and z are vectors, α is a scalar computed as 1/j on the fly (j being the loop index), and β and γ are constant scalars. 
 
-* `cachedot.f` computes a dot product α=x<sup>T</sup>y
+* `cachedot.f` computes a dot product **α=x<sup>T</sup>y**
 
 * `striddot.f` computes a dot product, but the accesses have uniform stride (for both x and y vectors)
 
-* `cache.f/cache.c` computes a triad, y=y+αx. 
+* `cache.f/cache.c` computes a triad, **y=y+αx**. 
 
-* `strid3.f/strid3.c` computes a triad, but the accesses have uniform stride
+* `strid3.f/strid3.c` computes a triad, but the accesses have uniform stride (for both input and output)
 
 * `vecop.f/vecop.c` contains 6 different kernels. 
 
