@@ -12,9 +12,13 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 * `cache.f/cache.c` computes a triad, y=y+αx. The α used is computed on the fly as 1/j, where j is the loop index.
 
-* `strid3.f` computes a triad, but the accesses have uniform stride
+* `strid3.f/strid3.c` computes a triad, but the accesses have uniform stride
 
+* `vecop.f/vecop.c` contains 6 different kernels
 
+  * f
+
+  * ff
 
 
 # Other Benchmarks
