@@ -104,3 +104,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [HPC Challenge (HPCC)](https://icl.utk.edu/hpcc/index.html)
 
 * RandomAccess is described above. 
+
+[Balloon Hash](https://eprint.iacr.org/2016/027.pdf)
+
+* This one isn't a benchmark but I feel it could become one. 
