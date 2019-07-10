@@ -4,14 +4,15 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 [STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
 
-[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
-* STREAM, but with uniform strides
+[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) - Stride is Stream with uniform strides.
 
 * `cachedot.f` computes a dot product α=x<sup>T</sup>y
 
-* `striddot.f` computes a dot product but the accesses have a uniform stride (for both x and y vectors)
+* `striddot.f` computes a dot product, but the accesses have uniform stride (for both x and y vectors)
 
-* `
+* `cache.f` computes a triad, y=y+αx
+
+* `strid3.f` computes a triad, but the accesses have uniform stride
 
 
 # Other Benchmarks
