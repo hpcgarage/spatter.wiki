@@ -73,8 +73,11 @@ for (i in 0..N)
 
 ***
 
-### [RandomAccess (aka GUPS)](https://icl.utk.edu/projectsfiles/hpcc/RandomAccess/)
+### More information will be added on the kernels in these benchmarks soon. 
 
+[RandomAccess (aka GUPS)](https://icl.utk.edu/projectsfiles/hpcc/RandomAccess/)
+
+[pChase](https://github.com/maleadt/pChase) and [multichase](https://github.com/google/multichase)
 
 # Other Benchmarks
 
@@ -88,7 +91,10 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [The Scalable Heterogeneous Computing (SHOC) benchmark suite](https://dl.acm.org/citation.cfm?id=1735702)([Github](https://github.com/vetter/shoc/wiki))
 
+* In particular, the level 1 benchmarks BFS, Reduction, Scan, Sort, SpMV, and Triad are of interest. 
+
 [ECP Proxy Applications](https://proxyapps.exascaleproject.org/)
 
 [Coral-2 Benchmarks](https://asc.llnl.gov/coral-2-benchmarks/)
 
+[SpecCPU 2017](https://www.spec.org/cpu2017/)
