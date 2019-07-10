@@ -1,6 +1,4 @@
-# Related Work
-
-This is a list of memory benchmarks which are relevant to Spatter. 
+# Memory-Specific Benchmarks. 
 
 ### [STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
 
@@ -81,7 +79,7 @@ for (i in 0..N)
 
 # Other Benchmarks
 
-This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that the authors feel have interesting memory patterns or other 
+This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that have interesting memory patterns or are relevant to HPC. 
 
 [Mirovia: A Benchmarking Suite for Modern Heterogeneous Computing](https://arxiv.org/abs/1906.10347)
 
