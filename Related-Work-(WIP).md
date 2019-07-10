@@ -16,7 +16,7 @@ STREAM contains 4 kernels.
 
 ***
 
-[STRIDE](https://asc.llnl.gov/coral-2-benchmarks/)
+### [STRIDE](https://asc.llnl.gov/coral-2-benchmarks/)
 
 From the authors: "STRIDE is designed to severely stress the memory subsystem on a node using a series of
 sequential kernels." 
@@ -47,7 +47,7 @@ Stride computes various linear algebra kernels and covers a lot of the same grou
  
 ***
 
-[Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
+### [Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
 
 Apex-Max is a multi-node memory benchmark that models access patterns with two parameters, spatial and temporal locality. As the authors note, Apex-Map is novel because it varies these parameters on a scale of 0 to 1, allowing for the generation of continuous performance curves. 
 
