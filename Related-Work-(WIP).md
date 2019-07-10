@@ -49,7 +49,7 @@ Stride computes various linear algebra kernels and covers a lot of the same grou
 
 ### [Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
 
-Apex-Max is a multi-node memory benchmark that models access patterns with two parameters, spatial and temporal locality. As the authors note, Apex-Map is novel because it varies these parameters on a scale of 0 to 1, allowing for the generation of continuous performance curves. 
+Apex-Max is a multi-node memory benchmark that models access patterns with two parameters, spatial and temporal locality. 
 
 The sequential kernel is:
 ```
@@ -57,7 +57,7 @@ for (i in 0..N)
   j=ind(i)
   compute(src[j:j+l])
 ```
-where `compute` is a vector sum reduction, and `ind` is a precomputed index buffer, which is determined by temporal locality parameter, α. This parameter controls a power-law distribution of indices, meaning an α near 1 will approach true random accesses, and an α near 0 will cause most accesses to be near the base address.
+where `compute` is a vector sum reduction, and `ind` is a precomputed index buffer, which is determined by temporal locality parameter, **α**. This parameter controls a power-law distribution of indices, meaning an α near 1 will approach true random accesses, and an α near 0 will cause most accesses to be near the base address. The spatial locality parameter is **l**, which controls the size of the block accessed. 
 
 In the parallel case, the data is block distributed across nodes and each node will shift its base address by an amount dependent on its rank, placing the base of the data buffer at its local portion of the array. This means that in the small α case, access will occur in local memory with highest probability. 
 
