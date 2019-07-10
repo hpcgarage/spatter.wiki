@@ -83,5 +83,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [The Scalable Heterogeneous Computing (SHOC) benchmark suite](https://dl.acm.org/citation.cfm?id=1735702)([Github](https://github.com/vetter/shoc/wiki))
 
-[Exascale Project Proxy Applications](https://proxyapps.exascaleproject.org/)
+[ECP Proxy Applications](https://proxyapps.exascaleproject.org/)
+
+[Coral-2 Benchmarks](https://asc.llnl.gov/coral-2-benchmarks/)
 
