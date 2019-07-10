@@ -18,15 +18,15 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
   * `v1s1m3` computes a vector scale **y = αx**
 
-  * `v1s2m3` computes y = αy + βx
+  * `v1s2m3` computes **y = αy + βx**
 
-  * `v1s3m3` computes y = α(βy + γx)
+  * `v1s3m3` computes **y = α(βy + γx)**
 
-  * `v2s2m3` computes y += α(y + γx)
+  * `v2s2m3` computes **y += α(y + γx)**
 
-  * `v2s2m4` computes y += α(z + βx)
+  * `v2s2m4` computes **y += α(z + βx)**
 
-  * `v1s1i3` computes y[idx] += αx[idx], where idx is an index vector that causes the accesses to be stride 4. 
+  * `v1s1i3` computes **y[idx] += αx[idx]**, where idx is an index vector that causes the accesses to be stride 4. 
 
 
 # Other Benchmarks
