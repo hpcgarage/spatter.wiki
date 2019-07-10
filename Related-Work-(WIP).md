@@ -4,15 +4,17 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 [STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
 
-[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) - Stride is Stream with uniform strides.
+[STRIDE](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) - STRIDE is STREAM with uniform strides. STRIDE prefers to overwrite one of the input vectors as opposed to writing a new one. 
 
 * `cachedot.f` computes a dot product α=x<sup>T</sup>y
 
 * `striddot.f` computes a dot product, but the accesses have uniform stride (for both x and y vectors)
 
-* `cache.f` computes a triad, y=y+αx
+* `cache.f` computes a triad, y=y+αx. The α used is computed on the fly as 1/j, where j is the loop index.
 
 * `strid3.f` computes a triad, but the accesses have uniform stride
+
+
 
 
 # Other Benchmarks
