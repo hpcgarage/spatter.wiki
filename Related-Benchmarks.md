@@ -77,6 +77,10 @@ for (i in 0..N)
 
 [pChase](https://github.com/maleadt/pChase) and [multichase](https://github.com/google/multichase)
 
+[Volkov's Kernel](http://digitalassets.lib.berkeley.edu/etd/ucb/text/Volkov_berkeley_0028E_16465.pdf) 
+
+* Described in Chapter 5
+
 # Other Benchmarks
 
 This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that have interesting memory patterns or are relevant to HPC. 
