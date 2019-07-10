@@ -14,7 +14,7 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 * `strid3.f/strid3.c` computes a triad, but the accesses have uniform stride
 
-* `vecop.f/vecop.c` contains 6 different kernels. x, y, and z are vectors, α is a scalar computed as above, while β and γ are constant scalars. 
+* `vecop.f/vecop.c` contains 6 different kernels. x, y, and z are vectors, α is a scalar computed as above, and β and γ are constant scalars. 
 
   * `v1s1m3` computes a vector scale **y = αx**
 
