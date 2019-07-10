@@ -2,7 +2,7 @@
 
 This is a list of memory benchmarks which are relevant to Spatter. 
 
-[STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
+##[STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
 
 STREAM contains 4 kernels. 
 
