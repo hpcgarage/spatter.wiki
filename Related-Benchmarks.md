@@ -100,3 +100,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [Coral-2 Benchmarks](https://asc.llnl.gov/coral-2-benchmarks/)
 
 [SpecCPU 2017](https://www.spec.org/cpu2017/)
+
+[HPC Challenge (HPCC)](https://icl.utk.edu/hpcc/index.html)
+
+* RandomAccess is described above. 
