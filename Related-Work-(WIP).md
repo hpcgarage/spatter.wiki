@@ -10,7 +10,7 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 * `striddot.f` computes a dot product, but the accesses have uniform stride (for both x and y vectors)
 
-* `cache.f` computes a triad, y=y+αx. The α used is computed on the fly as 1/j, where j is the loop index.
+* `cache.f/cache.c` computes a triad, y=y+αx. The α used is computed on the fly as 1/j, where j is the loop index.
 
 * `strid3.f` computes a triad, but the accesses have uniform stride
 
