@@ -14,7 +14,9 @@ STREAM contains 4 kernels.
 
 * `Triad` **z = βy + x**
 
-[STRIDE](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) Stride computes various linear algebra kernels and covers a lot of the same ground as Stream, while allowing for strided accesses, and even indexed accesses in one case. In the kernels below, **x**, **y**, and **z** are vectors, **α** is a scalar computed as **1/j** on the fly (**j** being the loop index), and **β** and **γ** are constant scalars. 
+***
+
+[STRIDE](https://asc.llnl.gov/coral-2-benchmarks/)Stride computes various linear algebra kernels and covers a lot of the same ground as Stream, while allowing for strided accesses, and even indexed accesses in one case. In the kernels below, **x**, **y**, and **z** are vectors, **α** is a scalar computed as **1/j** on the fly (**j** being the loop index), and **β** and **γ** are constant scalars. 
 
 * `cachedot.f` computes a dot product **x<sup>T</sup>y**
 
