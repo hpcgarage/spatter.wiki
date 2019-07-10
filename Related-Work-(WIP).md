@@ -43,7 +43,13 @@ Stride computes various linear algebra kernels and covers a lot of the same grou
 
   * `v2s2m4` computes **y += α(z + βx)**
 
-  * `v1s1i3` computes **y[idx] += αx[idx]**, where idx is an index vector that causes the accesses to be stride 4. 
+  * `v1s1i3` computes **y[idx] += αx[idx]**, where idx is an index vector that causes the accesses to be stride 4.
+ 
+***
+
+[Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
+
+Apex-Max is a multi-node memory benchmark that models access patterns with two parameters, spatial and temporal locality. As the authors note, Apex-Map is novel because it varies these parameters on a scale of 0 to 1, allowing for the generation of continuous performance curves. 
 
 
 # Other Benchmarks
@@ -55,6 +61,4 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [PolyBench: A Benchmark Suite of 30 Numerical Computations](https://github.com/Meinersbur/polybench/tree/master/polybench-code)
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
-
-[Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
 
