@@ -81,3 +81,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
 
+[The Scalable Heterogeneous Computing (SHOC) benchmark suite](https://dl.acm.org/citation.cfm?id=1735702)([Github](https://github.com/vetter/shoc/wiki))
+
+[Exascale Project Proxy Applications](https://proxyapps.exascaleproject.org/)
+
