@@ -7,7 +7,7 @@ This is a list of memory benchmarks which are relevant to Spatter.
 [Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
 * STREAM, but with uniform strides
 
-* `cachedot.f` computes a dot product `α=x<sup>T</sup>y`
+* `cachedot.f` computes a dot product α=x<sup>T</sup>y
 
 * `striddot.f` computes a dot product but the accesses have a uniform stride (for both x and y vectors)
 
