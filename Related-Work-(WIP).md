@@ -14,4 +14,4 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
 
-[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (You have to scroll down.) 
+[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
