@@ -4,6 +4,16 @@ This is a list of memory benchmarks which are relevant to Spatter.
 
 [STREAM](https://www.cs.virginia.edu/stream/) ([Github](https://github.com/jeffhammond/STREAM))
 
+[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
+* STREAM, but with uniform strides
+
+* `cachedot.f` computes a dot product `a=x^ty`
+
+*`striddot.f` computes a dot product but the accesses have a uniform stride (for both x and y vectors)
+
+*`
+
+
 # Other Benchmarks
 
 This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that the authors feel have interesting memory patterns or other 
@@ -14,7 +24,5 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
 
-[Stride](https://asc.llnl.gov/coral-2-benchmarks/) (Scroll down) 
-* Includes a variety of memory access patterns. 
-* `cachedot.f` computes a dot product
-*`striddot.f` computes a dot product but the accesses have a uniform stride (for both x and y vectors)
+
+
