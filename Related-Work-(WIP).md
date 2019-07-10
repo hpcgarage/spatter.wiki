@@ -51,6 +51,14 @@ Stride computes various linear algebra kernels and covers a lot of the same grou
 
 Apex-Max is a multi-node memory benchmark that models access patterns with two parameters, spatial and temporal locality. As the authors note, Apex-Map is novel because it varies these parameters on a scale of 0 to 1, allowing for the generation of continuous performance curves. 
 
+The kernel is:
+```
+for (i:N)
+  j=ind(i)
+  compute(src[j:j+l]
+```
+
+It contains a compute kernel which is a vector sum reduction. 
 
 # Other Benchmarks
 
