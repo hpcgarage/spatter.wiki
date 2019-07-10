@@ -53,7 +53,7 @@ Apex-Max is a multi-node memory benchmark that models access patterns with two p
 
 The sequential kernel is:
 ```
-for (i:N)
+for (i in 0..N)
   j=ind(i)
   compute(src[j:j+l])
 ```
@@ -64,7 +64,7 @@ In the parallel case, the data is block distributed across nodes and each node w
 Here is the parallel kernel:
 
 ```
-for (i:N)
+for (i in 0..N)
   j=ind(i)
   if (src[j:j+1] is remote):
     get(src[j:j+1])
