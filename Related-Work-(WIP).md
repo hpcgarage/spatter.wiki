@@ -56,5 +56,5 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 [Rodinia: Accelerating Compute-Intensive Applications with Accelerators](http://rodinia.cs.virginia.edu/doku.php)
 
-
+[Apex-Map: A Global Data Access Benchmark to Analyze HPC Systems and Parallel Programming Paradigms](https://ieeexplore.ieee.org/document/1560001)
 
