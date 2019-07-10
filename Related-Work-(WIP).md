@@ -57,9 +57,9 @@ for (i in 0..N)
   j=ind(i)
   compute(src[j:j+l])
 ```
-where `compute` is a vector sum reduction, and `ind` is a precomputed index buffer, which is determined by temporal locality parameter, α. This parameter controls a power-law distribution of indices, meaning a high α will approach true random accesses, and a low α will cause most accesses to be near the base address.
+where `compute` is a vector sum reduction, and `ind` is a precomputed index buffer, which is determined by temporal locality parameter, α. This parameter controls a power-law distribution of indices, meaning an α near 1 will approach true random accesses, and an α near 0 will cause most accesses to be near the base address.
 
-In the parallel case, the data is block distributed across nodes and each node will shift its index buffer by an amount dependent on its rank, placing the base of the buffer at its local portion of the array. This means that in the small α case, access will occur in local memory with highest probability. 
+In the parallel case, the data is block distributed across nodes and each node will shift its base address by an amount dependent on its rank, placing the base of the data buffer at its local portion of the array. This means that in the small α case, access will occur in local memory with highest probability. 
 
 Here is the parallel kernel:
 
