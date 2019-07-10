@@ -71,6 +71,11 @@ for (i in 0..N)
   compute(src[j:j+L])
 ```
 
+***
+
+### [RandomAccess (aka GUPS)](https://icl.utk.edu/projectsfiles/hpcc/RandomAccess/)
+
+
 # Other Benchmarks
 
 This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that the authors feel have interesting memory patterns or other 
