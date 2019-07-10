@@ -91,7 +91,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 
 * In particular, the level 1 benchmarks BFS, Reduction, Scan, Sort, SpMV, and Triad are of interest. 
 
-[ECP Proxy Applications](https://proxyapps.exascaleproject.org/)
+[ECP Proxy Applications](https://proxyapps.exascaleproject.org/ecp-proxy-apps-suite/)
 
 [Coral-2 Benchmarks](https://asc.llnl.gov/coral-2-benchmarks/)
 
