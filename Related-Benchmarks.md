@@ -99,7 +99,11 @@ As you may have realized, this is extremely difficult to parallelize, as  the ac
 
 #### Distributed Memory Kernel
 
-The benchmark designers allow for a embarrassingly parallel version of this benchmark to be run but that requires no further explanation here. The cooperative version of this benchmark is more interesting. The designers have tried to leave a lot of room for optimization of the communication between processes. To do this, they allow each processor to have a look-ahead of 1024, meaning they can view 1024 elements of **A** before they are required to perform local updates and send messages regarding updates that must take place on other nodes. Similarly, they can store up to 1024 messages before they are required to begin processing them. These constraints give programmers room to optimize communication. 
+The benchmark designers allow for a embarrassingly parallel version of this benchmark to be run but that requires no further explanation here. The cooperative version of this benchmark is more interesting. 
+
+To leave room for optimizing the communication, they allow each processor to have a look-ahead of 1024, meaning they can view 1024 elements of **A** before they are required to perform local updates and send messages regarding updates that must take place on other nodes. Similarly, they can store up to 1024 messages before they are required to begin processing them. These constraints give programmers room to optimize communication between nodes. 
+
+The designers provide a two MPI version of the benchmark, neither of which attempts to optimize communication with coalescing. One version is designed for any number of nodes, and the other requires that the number of nodes be a power of 2. The latter version simplifies target address calculation. 
 
 #### Generating A
 
