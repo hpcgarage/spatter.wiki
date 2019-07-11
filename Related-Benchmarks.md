@@ -52,8 +52,8 @@ Apex-Max is a multi-node memory benchmark that models access patterns with two p
 The sequential kernel is:
 ```
 for (i in 0..N)
-  j=ind(i)
-  compute(src[j:j+L])
+    j=ind(i)
+    compute(src[j:j+L])
 ```
 where `compute` is a vector sum reduction, and `ind` is a precomputed index buffer, which is determined by temporal locality parameter, **α**. This parameter controls a power-law distribution of indices, meaning an α near 1 will approach true random accesses, and an α near 0 will cause most accesses to be near the base address. The spatial locality parameter is **L**, which controls the size of the block accessed. 
 
@@ -63,10 +63,10 @@ Here is the parallel kernel:
 
 ```
 for (i in 0..N)
-  j=ind(i)
-  if (src[j:j+L] is remote):
-    get(src[j:j+L])
-  compute(src[j:j+L])
+    j=ind(i)
+    if (src[j:j+L] is remote):
+        get(src[j:j+L])
+    compute(src[j:j+L])
 ```
 
 ***
@@ -90,8 +90,8 @@ Together with the data array **T[]**, the benchmark requires a pseudo-random str
 Now, describing the benchmark kernel is simple:
 ```
 for i in len(A):
-  k = A[i][63:64-n]
-  T[k] ^ T[k] ^ A[i]
+    k = A[i][63:64-n]
+    T[k] ^ T[k] ^ A[i]
 ```
 where **^** represents exclusive-or.
 
