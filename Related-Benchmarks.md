@@ -89,11 +89,10 @@ Together with the data array **T[]**, the benchmark requires a stream of 64-bit 
 Now, describing the benchmark kernel is simple:
 ```
 for i in len(A):
-
-  k = **A[i][63:64-n]**
-
-  T[k] ^= **A[i]**
+  k = A[i][63:64-n]
+  T[k] ^ T[k] ^ A[i]
 ```
+where **^** represents xor. 
 ***
 ### More information will be added on the kernels in these benchmarks soon. 
 
