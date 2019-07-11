@@ -84,8 +84,13 @@ The kernel is rather complex so I will provide a simplified version here. You ca
 
 First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>\*8 ≤ Q**, as each array element is a 64-bit number. 
 
-Together with the data array **T[]**, the benchmark requires a stream of 64-bit integers, **A**, which is of length **2<sup>n+1</sup>**. Similar to their own website, we will define **A<sub>i</sub>** to be the **i**-th element of **A**, and **A<sub>i\<63,64-n\></sub>** represents the **n** most significant bits of **A<sub>i</sub>**. 
+Together with the data array **T[]**, the benchmark requires a stream of 64-bit integers, **A**, which is of length **2<sup>n+1</sup>**. Similar to their own website, we will define **A<sub>i</sub>** to be the **i**-th element of **A**, and **A<sub>i,\<63,64-m\></sub>** represents the **m** most significant bits of **A<sub>i</sub>**. 
 
+Now, describing the benchmark kernel is simple:
+```
+for i in len(A):
+  k = 
+```
 
 ***
 ### More information will be added on the kernels in these benchmarks soon. 
