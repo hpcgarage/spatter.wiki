@@ -112,3 +112,5 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [List of benchmarks evaluated by the Army Research Labratory](https://apps.dtic.mil/dtic/tr/fulltext/u2/a612837.pdf)
 
 * This serves as a nice list of HPC benchmarks and benchmark suites. I will make a separate bullet point for each benchmark in this document in the future. 
+
+* Spoiler: They chose SHOC to use for system evaluation, due to it covering a wide range of computations and being written in a single language (OpenCL). 
