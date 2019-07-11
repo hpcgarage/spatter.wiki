@@ -80,12 +80,14 @@ for (i in 0..N)
 
 The RandomAccess benchmark reports the number of giga-updates per second (GUPS) that the machine can sustain. It is a single or multi-node benchmark that ships with code for both. 
 
-The kernel is rather complex so I will provide a simplified version here. You can follow the link to view all the details.  
+The benchmark description is rather complex so I will provide what I believe is a better explanation here. 
 
 #### Shared Memory Kernel 
 First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>\*8 ≤ Q**, as each array element is a 64-bit number. 
 
-Together with the data array **T[]**, the benchmark requires a pseudo-random stream of 64-bit integers, **A**, which is of length **2<sup>n+2</sup>**. Similar to their own website, we will define **A[i]** to be the **i**-th element of **A**, and **A[i][63:64-n]** to be the **n** most significant bits of **A[i]** (that is, the second index accesses the bits of **A[i]**). For know, assume we have all of **A** as that makes describing the kernel easier. In practice, **A** is generated on the fly. 
+Together with the data array **T[]**, the benchmark requires a pseudo-random stream of 64-bit integers, **A**, which is of length **2<sup>n+2</sup>**. Similar to their own website, we will define **A[i]** to be the **i**-th element of **A**, and **A[i][63:64-n]** to be the **n** most significant bits of **A[i]** (that is, the second index accesses the bits of **A[i]**). 
+
+For now, assume we have all of **A** as that makes describing the kernel easier. In practice, **A** is generated on the fly. 
 
 Now, describing the benchmark kernel is simple:
 ```
@@ -101,13 +103,13 @@ As you may have realized, this is extremely difficult to parallelize, as  the ac
 
 The benchmark designers allow for a embarrassingly parallel version of this benchmark to be run but that requires no further explanation here. The cooperative version of this benchmark is more interesting. 
 
-To leave room for optimizing the communication, they allow each processor to have a look-ahead of 1024, meaning they can view 1024 elements of **A** before they are required to perform local updates and send messages regarding updates that must take place on other nodes. Similarly, they can store up to 1024 messages before they are required to begin processing them. These constraints give programmers room to optimize communication between nodes. 
+To leave room for optimizing the communication, they allow each processor to have a look-ahead of 1024, meaning they can view 1024 elements of **A** before they are required to perform local updates and send messages regarding updates that must take place on other nodes. Similarly, they can store up to 1024 messages before they are required to begin processing them. These constraints give programmers room to optimize communication between nodes. Obviously, this can change the results. However, I do not believe there is a similar 1% error rate limit for the distributed version, as even defining such an error rate would be difficult. Thus the 1024 look-ahead limit stands in its place. 
 
 The designers provide a two MPI versions of the benchmark, neither of which attempts to optimize communication with coalescing. One version is designed for any number of nodes, and the other requires that the number of nodes be a power of 2. The latter version simplifies target address calculation. 
 
 #### Generating A
 
-I've gone long enough without specifying how **A** is generated. 
+So how is **A** generated? I don't fully understand the mathematics of it, but it is a pseudo-random number generator with low computational cost. The generator they chosen can easily skip to the n-th random number, making it easy to use for a distributed or multi-threaded version of the code. The specifics of how many numbers ahead the code may generate is not specified and indeed is irrelevant. It is only important to generate the indices on the fly because otherwise you would have nowhere to store them -- they would take up 2x your system memory! 
 
 ***
 ### More information will be added on the kernels in these benchmarks soon. 
