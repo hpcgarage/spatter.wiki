@@ -82,7 +82,7 @@ The RandomAccess benchmark reports the number of giga-updates per second (GUPS) 
 
 The kernel is rather complex so I will provide a simplified version here. You can follow the link to view all the details.  
 
-First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>*8 ≤ Q**, as each array element is 8 bytes. 
+First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>\*8 ≤ Q**, as each array element is 8 bytes. 
 
 
 ***
