@@ -73,7 +73,7 @@ for (i in 0..N)
 
 ### [Jeff Hammond's simd-memtest](https://github.com/jeffhammond/HPCInfo/tree/master/simd/simd-memtest)
 
-* Hammond's simd-memtest has code to tests many different AVX intrinsics, including Gather and Scatter. He has code that allows that tests these instructions with various power of 2 strides, through stride 64 (elements). Thus the number of testable patterns is far fewer than spatter but the number of instructions that can be tested is far higher. 
+* Hammond's simd-memtest has code to tests many different AVX intrinsics, including Gather and Scatter. He has code that tests these instructions with various strides, from stride 1 through stride 64 (elements). Thus the number of testable patterns is far fewer than spatter but the number of instructions that can be tested is far higher. There is also code to test many (all?) other mov-type instructions. 
 
 ***
 
