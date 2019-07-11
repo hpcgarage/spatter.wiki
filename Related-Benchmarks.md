@@ -76,10 +76,17 @@ for (i in 0..N)
 * Hammond's simd-memtest has code to tests many different AVX intrinsics, including Gather and Scatter. He has code that tests these instructions with various strides, from stride 1 through stride 64 (elements). Thus the number of testable patterns is far fewer than spatter but the number of instructions that can be tested is far higher. There is also code to test many (all?) other mov-type instructions. 
 
 ***
+### [RandomAccess (aka GUPS)](https://icl.utk.edu/projectsfiles/hpcc/RandomAccess/)
 
+The RandomAccess benchmark reports the number of Giga-updates per second (GUPS) that the machine can sustain. It is a single or multi-node benchmark that ships with code for both. 
+
+The kernel is rather complex so I will provide a simplified version here. You can follow the link to view all the details.  
+
+First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>*8 ≤ Q**, as each array element is 8 bytes. 
+
+***
 ### More information will be added on the kernels in these benchmarks soon. 
 
-[RandomAccess (aka GUPS)](https://icl.utk.edu/projectsfiles/hpcc/RandomAccess/)
 
 [pChase](https://github.com/maleadt/pChase) and [multichase](https://github.com/google/multichase)
 
