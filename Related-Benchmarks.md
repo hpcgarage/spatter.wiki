@@ -85,7 +85,7 @@ The kernel is rather complex so I will provide a simplified version here. You ca
 #### Shared Memory Kernel 
 First, we need to be precise about the size of the data array **T[]** used during the benchmark. The benchmark designers specify that it shall be size **2<sup>n</sup>**, with **n** chosen such that an array of size **2<sup>n+1</sup>** would be strictly more than half of system memory. What they are not clear about is whether this **2<sup>n</sup>** number is in bytes or elements, and the answer, gleaned from the pictures they provide, is that it refers to elements. Therefore, If you have **Q** bytes of memory, **n** should be maximized with respect to the constraint **2<sup>n</sup>\*8 ≤ Q**, as each array element is a 64-bit number. 
 
-Together with the data array **T[]**, the benchmark requires a pseudo-random stream of 64-bit integers, **A**, which is of length **2<sup>n+1</sup>**. Similar to their own website, we will define **A[i]** to be the **i**-th element of **A**, and **A[i][63:64-n]** to be the **n** most significant bits of **A[i]**. For know, assume we have all of **A** as that makes describing the kernel easier. In practice, **A** is generated on the fly. 
+Together with the data array **T[]**, the benchmark requires a pseudo-random stream of 64-bit integers, **A**, which is of length **2<sup>n+2</sup>**. Similar to their own website, we will define **A[i]** to be the **i**-th element of **A**, and **A[i][63:64-n]** to be the **n** most significant bits of **A[i]** (that is, the second index accesses the bits of **A[i]**). For know, assume we have all of **A** as that makes describing the kernel easier. In practice, **A** is generated on the fly. 
 
 Now, describing the benchmark kernel is simple:
 ```
@@ -103,7 +103,7 @@ The benchmark designers allow for a embarrassingly parallel version of this benc
 
 To leave room for optimizing the communication, they allow each processor to have a look-ahead of 1024, meaning they can view 1024 elements of **A** before they are required to perform local updates and send messages regarding updates that must take place on other nodes. Similarly, they can store up to 1024 messages before they are required to begin processing them. These constraints give programmers room to optimize communication between nodes. 
 
-The designers provide a two MPI version of the benchmark, neither of which attempts to optimize communication with coalescing. One version is designed for any number of nodes, and the other requires that the number of nodes be a power of 2. The latter version simplifies target address calculation. 
+The designers provide a two MPI versions of the benchmark, neither of which attempts to optimize communication with coalescing. One version is designed for any number of nodes, and the other requires that the number of nodes be a power of 2. The latter version simplifies target address calculation. 
 
 #### Generating A
 
