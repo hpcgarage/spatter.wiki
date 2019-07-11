@@ -89,7 +89,9 @@ Together with the data array **T[]**, the benchmark requires a stream of 64-bit 
 Now, describing the benchmark kernel is simple:
 
 for i in len(A):
+
   k = **A<sub>i,\<63,64-n\></sub>**
+
   T[k] ^= **A<sub>i</sub>**
 
 ***
