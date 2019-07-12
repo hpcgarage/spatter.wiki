@@ -93,7 +93,7 @@ Now, describing the benchmark kernel is simple:
 ```
 for i in len(A):
     k = A[i][63:64-n]
-    T[k] ^ T[k] ^ A[i]
+    T[k] = T[k] ^ A[i]
 ```
 where **^** represents exclusive-or.
 
