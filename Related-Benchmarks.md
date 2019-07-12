@@ -156,3 +156,5 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 * Spoiler: They chose SHOC to use for system evaluation, due to it covering a wide range of computations and being written in a single language (OpenCL). 
 
 [BenchIT](https://tu-dresden.de/zih/forschung/projekte/benchit/)
+
+[ParRes: Parallel Research Kernels](https://github.com/ParRes/Kernels)
