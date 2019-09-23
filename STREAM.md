@@ -82,3 +82,7 @@ Add:            90978.6     0.006959     0.005276     0.019589
 Triad:          91955.1     0.006990     0.005220     0.019815
 -------------------------------------------------------------
 ```
+
+## System-specific STREAM Numbers
+KNL repo for STREAM - run make stream.icc to get the right ICC settings.
+https://github.com/jeffhammond/STREAM/tree/knl
