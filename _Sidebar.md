@@ -6,3 +6,4 @@
 * [PAPI Events for Profiling Spatter](Useful-PAPI-Events-for-Profiling-Mini-Apps-with-Traces)
 * [Related Benchmarks](Related-Benchmarks)
 * [STREAM as a Baseline](STREAM)
+* [Troubleshooting Cray Boxes](Troubleshooting-Cray-Boxes)
