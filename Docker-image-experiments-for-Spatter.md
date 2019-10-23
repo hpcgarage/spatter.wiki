@@ -1,7 +1,10 @@
 While you don't *need* a container to run Spatter, it could be useful in certain situations since it encapsulates your build environment.
 
+#Run the Dockerfile to build a Spatter image
+`docker build - <spatter-dockerfile -tspatter/v0.4`
+
 #Save your local image to a tarball
-docker save spatter/v0.4 > spatter_docker_user.tar
+`docker save spatter/v0.4 > spatter_docker_user.tar`
 
 #Copy the tarball to another machine, untar and feed to docker load
 
