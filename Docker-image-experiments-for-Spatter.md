@@ -28,3 +28,7 @@ $ docker image ls
 REPOSITORY                         TAG                                 IMAGE ID            CREATED             SIZE
 spatter/v0.4                       latest                              6b82381966be        13 minutes ago      469MB
 ```
+
+## Run Spatter from an interactive terminal. We could also make it automatically run a script once it loads
+$ docker run --rm -it spatter/v0.4
+root@e4bd9e983419:/# 
