@@ -29,6 +29,26 @@ REPOSITORY                         TAG                                 IMAGE ID 
 spatter/v0.4                       latest                              6b82381966be        13 minutes ago      469MB
 ```
 
-## Run Spatter from an interactive terminal. We could also make it automatically run a script once it loads
+### Run Spatter from an interactive terminal. 
+We could also make it automatically run a script once it loads
+```
 $ docker run --rm -it spatter/v0.4
-root@e4bd9e983419:/# 
+root@e4bd9e983419:/# cd spatter/build_omp_gnu/ && ./spatter -pFILE=../json/amg.json
+
+Running Spatter version 0.4
+Compiler: GNU ver. 7.4.0
+Compiler Location: /usr/bin/gcc
+Backend: OPENMP
+Aggregate Results? YES
+
+Run Configurations
+[ {'name':'amg', 'kernel':'Gather', 'pattern':[1333,0,1,2,36,37,38,72,73,74,1296,1297,1298,1332,1334,1368], 'delta':587, 'length':1539898, 'agg':10, 'wrap':1, 'threads':40} ]
+
+config  time(s)      bw(MB/s)    
+0       0.01571      12547.9     
+
+Min         25%          Med          75%          Max         
+12547.9      12547.9      12547.9      12547.9      12547.9     
+H.Mean       H.StdErr    
+12547.9      0
+```
