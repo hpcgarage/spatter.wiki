@@ -1,5 +1,20 @@
 While you don't *need* a container to run Spatter, it could be useful in certain situations since it encapsulates your build environment.
 
+### Dockerfile contents
+```
+FROM ubuntu:18.04
+
+RUN apt-get update
+RUN apt-get -y install git cmake g++
+
+#Clone the latest tagged commit of the Spatter repo into the container with no history
+RUN git clone --depth 1 https://github.com/hpcgarage/spatter.git
+#Checkout the latest version
+RUN cd spatter && git checkout tags/v0.4 -b v0.4
+RUN cd spatter && ./configure/configure_omp_gnu
+run cd spatter/build_omp_gnu && make -j4
+```
+
 #Run the Dockerfile to build a Spatter image
 `docker build - <spatter-dockerfile -tspatter/v0.4`
 
