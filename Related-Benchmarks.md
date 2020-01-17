@@ -121,6 +121,10 @@ So how is **A** generated? I don't fully understand the mathematics of it, but i
 
 * Described in Chapter 5
 
+[Hopscotch](https://github.com/alifahmed/hopscotch)
+
+[MEGA-STREAM](https://github.com/UK-MAC/mega-stream)
+
 # Other Benchmarks
 
 This is a collection of benchmarks and benchmark suites that may be of interest to Spatter users. It is intended as a long list of benchmarks that have interesting memory patterns or are relevant to HPC. 
