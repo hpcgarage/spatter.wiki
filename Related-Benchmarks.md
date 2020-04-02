@@ -111,6 +111,8 @@ The designers provide a two MPI versions of the benchmark, neither of which atte
 
 So how is **A** generated? I don't fully understand the mathematics of it, but it is a pseudo-random number generator with low computational cost. The generator they chosen can easily skip to the n-th random number, making it easy to use for a distributed or multi-threaded version of the code. The specifics of how many numbers ahead the code may generate is not specified and indeed is irrelevant. It is only important to generate the indices on the fly because otherwise you would have nowhere to store them -- they would take up 2x your system memory! 
 
+Information on generating A can be found [here](https://www.datavortex.com/wp-content/uploads/2017/05/HPCC-Random-Access-Benchmark-Excels-on-Data-Vortex.pdf).
+
 ***
 ### More information will be added on the kernels in these benchmarks soon. 
 
