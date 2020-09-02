@@ -15,11 +15,11 @@ On an Intel Xeon 6226 (Cascade Lake), when we run Stream compiled with `icc -O3 
 
 The first approach is to view the assembly for the kernel, and check that it actually includes the kernel's loops. This can be a bit time consuming for those of us who don't normally spend much time reading assembly, though. 
 
-<WIP> 
+-- WIP -- 
 
 ## Linux's perf mem
 
 A quicker method is to do a simple run of spatter. Calculate the expected memory traffic yourself, and then run Spatter with `perf mem` and see if the memory traffic is what you expected. 
 
-<WIP>
+-- WIP -- 
 
