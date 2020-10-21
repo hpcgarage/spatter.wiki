@@ -23,3 +23,6 @@ A quicker method is to do a simple run of spatter. Calculate the expected memory
 
 -- WIP -- 
 
+## Running validation with Spatter
+
+-- TBD -- Spatter uses a specific CMake flag to enable validation...
