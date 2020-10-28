@@ -1,5 +1,7 @@
 When running Spatter, the source buffer gets overwritten many times in a typical gather run. The reason for this is that we want to only test the speed of gather operations, and not spend any bandwidth on writing back to memory. But if we're writing over the destination buffer, how can we verify that our kernel actually ran as intended? For one, we can check that the final state of the buffer is accurate. But what about all the other gathers? What happened with them? We can take two approaches. 
 
+# CPU
+
 ## Matching STREAM
 The quickest test you can do to check kernel performance is to see if a STREAM-like pattern is close to the STREAM performance on that machine. A STREAM-like pattern would be something like `./spatter -pUNIFORM:8:1 -d8 -l$((2**24))`. This will run spatter with the indices `[0,1,2,3,4,5,6,7]` and delta of 8, meaning we will end up reading every element in the input array. This is not quite the same as STREAM as Spatter is only intended to produce gather instructions which are reads, instead of having both read and write like STREAM would have. The length parameter `-l` will generate 2^24 gathers, which are all length 8, and use an 8-byte data type, meaning you will be reading 1GB from memory, which is hopefully large enough so that the array does not fit in cache. If you believe the performance is too high, you should continue increasing the `-l` parameter until performance plateaus. 
 
@@ -26,3 +28,8 @@ A quicker method is to do a simple run of spatter. Calculate the expected memory
 ## Running validation with Spatter
 
 -- TBD -- Spatter uses a specific CMake flag to enable validation...
+
+# GPU
+
+## Matching Stream
+On GPUs, it is slightly more complex to get a fast STREAM-like pattern. To achieve high bandwidth on GPUs, you should set the `-z` flag to a large power of 2 such as 1024, so that each thread performs multiple gathers or scatters. This will reduce overhead for switching out thread blocks. For example, you should achieve reasonbly good performance on new GPUs with `./spatter -pUNIFORM:8:1:NR -l$((2**27)) -z1024`
