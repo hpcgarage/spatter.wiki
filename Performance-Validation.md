@@ -27,7 +27,7 @@ A quicker method is to do a simple run of spatter. Calculate the expected memory
 
 ## Running validation with Spatter
 
--- TBD -- Spatter uses a specific CMake flag to enable validation...
+Spatter's CUDA and OpenMP kernels support additional validation in order to ensure data written to buffers are actually present. To enable validation, please use both the `VALIDATE_DATA` CMake flag and the `--validate` spatter flag. It should be noted that such validation may affect the bandwidth spatter reports.
 
 # GPU
 
