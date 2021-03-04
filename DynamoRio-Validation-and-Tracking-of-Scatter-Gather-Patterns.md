@@ -21,9 +21,53 @@ It should also be noted that the sample clients should be compiled with the `SHO
 It may be useful to limit the code region executed under dynamorio to a specific section of code.
 Dynamorio provides several options for users to achieve this.
 
-The current recommended solution is to utilize the dynamorio 
-https://dynamorio.org/dynamorio_docs/API_BT.html#sec_startstop
-https://dynamorio.org/dynamorio_docs/dr__app_8h.html
+The current recommended solution is to utilize the dynamorio [start/stop API](https://dynamorio.org/dynamorio_docs/API_BT.html#sec_startstop).
+This requires linking dynamorio to your target application, details of which are located [here](https://dynamorio.org/dynamorio_docs/using.html#sec_build).
+However, instead of using `configure_DynamoRIO_client`, since we are linking dynamorio to our target app,
+we want to use `configure_DynamoRIO_standalone`.
+See [Dynamorio's cmake config file](https://github.com/DynamoRIO/dynamorio/blob/master/make/DynamoRIOConfig.cmake.in)
+for more details.
+Before calling the standalone configuration helper function, we will also want to specify our `RUNTIME_OUTPUT_DIRECTORY` to be
+the directory of where our target application will be built.
+If you are planning on using one of the sample clients along with your target application, it may also be necessary to link
+your application to said sample client along with its dependencies.
+
+### Example cmake
+
+```
+add_definitions(-DUNIX)
+add_definitions(-DX86_64)
+
+find_package(DynamoRIO)
+if (NOT DynamoRIO_FOUND)
+  message(FATAL_ERROR "DynamoRIO package required to build")
+endif ()
+
+set_target_properties(spatter PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/${BUILD_DIR}")
+target_link_libraries(spatter LINK_PUBLIC
+	"${DynamoRIO_DIR}/../samples/bin64/libmemtrace_x86_binary.so"
+	"${DynamoRIO_DIR}/../ext/lib64/release/libdrutil.so"
+	"${DynamoRIO_DIR}/../ext/lib64/release/libdrx.so"
+	"${DynamoRIO_DIR}/../ext/lib64/release/libdrreg.so"
+        "${DynamoRIO_DIR}/../ext/lib64/release/libdrmgr.so")
+
+configure_DynamoRIO_standalone(spatter)
+```
+
+Before building your target application (now with dynamorio linked), we will also want to actually specify which region(s) of code we want dynamorio
+to run on. To do this, simply include the api header file with `#include "dr_api.h"` and use the `dr_app_setup_and_start` and `dr_app_stop_and_cleanup` methods to delimit the desired trace region. Alternatively, you can call the setup, start, stop, and cleanup methods separately if there are multiple desired code regions to trace.
+
+Once the target application has been built, we can run dynamorio with
+```
+./drrun -noinject -c [path/to/desired_client] -- [path/to/target_app] [target app args]
+```
+Note that `-noinject` is essential because drrun would otherwise inject dynamorio into the target app, which is unnecessary since we have already linked our app with dynamorio. Not including this option will most likely cause a segfault.\
+You may also need to include the directories of the sample client and dependencies in your `LD_LIBRARY_PATH` env, if you chose to link with said sample client and dependencies.
+
+Example:
+```
+LD_LIBRARY_PATH=~/DynamoRIO-Linux-8.0.0-1/samples/bin64/:~/DynamoRIO-Linux-8.0.0-1/ext/lib64/release/ ~/DynamoRIO-Linux-8.0.0-1/bin64/drrun -noinject -c ~/DynamoRIO-Linux-8.0.0-1/samples/bin64/libmemtrace_x86_binary.so -- ~/spatter/build_omp_gnu/spatter -pUNIFORM:8:1
+```
 
 Another possible solution in the future is to utilize the (as of March 2021, not yet implemented) dynamorio trace delimiting annotations.
 As Derek Bruening (dynamorio developer) notes, annotations would be able to "be compiled into the binary with minimal changes as opposed to linking with drcachesim and DR, and they are finer-grained and could be used to do things while tracing like turn on and off online cache filtering or add labels into the trace demarking regions of interest".
