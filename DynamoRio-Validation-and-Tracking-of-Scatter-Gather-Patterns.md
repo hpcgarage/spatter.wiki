@@ -88,11 +88,25 @@ https://github.com/DynamoRIO/dynamorio/issues/3107 \
 https://github.com/DynamoRIO/dynamorio/issues/3995
 
 
-## Using gdb to disassemble and check instructions in the code
+## Disassembly
+It can be helpful to disassemble your target application to double-check that scatter/gather instructions actually exist within the binary.
+We have several helpful tools at our disposal to achieve this.
+
+The simplest is simply using objdump, which will give the instructions found in your app
+```
+objdump -d [app]
+```
+
+Dynamorio also can be used for disassembly via the static library drdecode. Details can be found [here](https://dynamorio.org/dynamorio_docs/page_standalone.html).
+
+GDB is also an option for [disassembly](https://visualgdb.com/gdbreference/commands/disassemble), with the added benefit of being able to set breakpoints on specific instructions. (Note that you will have to dereference the address when setting the breakpoint. Eg, `b *0x1234`)
+Spatter, when compiled with optimization level 3, contains scatter/gather instructions, but is prone to
+skipping over said instructions, which was discovered with gdb. Compiling instead with less aggressive optimization level 2 fixed this problem.
 
 
 
-### Dynamorio Resources
+
+## Dynamorio Resources
 Check out these resources to learn more about Dynamorio!
 
 [Dynamorio API](https://dynamorio.org/dynamorio_docs/index.html)\
