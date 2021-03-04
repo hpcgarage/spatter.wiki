@@ -62,7 +62,7 @@ Note that `-noinject` is essential because drrun would otherwise inject dynamori
 ~/dynamorio/build/bin64/drrun -noinject -c ~/dynamorio/build/api/bin/libmemtrace_x86_binary.so -- ~/spatter/build_omp_gnu/spatter -pUNIFORM:8:1
 ```
 
-Additional Notes:
+### Additional Notes:
 - Use the most recent build instead of the 8.0.0-1 release, as there is a bug (fixed in [this](https://github.com/DynamoRIO/dynamorio/commit/418c10ce6982b08d043184aa2969ad795e323fc5) commit)
 where attempting to use the `configure_DynamoRIO_standalone` helper command causes dynamorio to complain about not being able to find the library output directory. Further details regarding building dynamorio can be found [here](https://dynamorio.org/page_building.html).
 - In order to include the sample clients when building dynamorio, use the `BUILD_SAMPLES` cmake flag.\
@@ -73,6 +73,11 @@ $ cd dynamorio && mkdir build && cd build
 $ cmake -DBUILD_SAMPLES=ON ..
 $ make -j
 ```
+- Spatter uses `LINK_PUBLIC` to link libraries while dynamorio does not.
+Since all uses of target_link_libraries with a target must be either all-keyword or all-plain, this will cause cmake to refuse to build.
+In order to fix this, change line 1097 of `dynamorio/build/cmake/DynamoRIOConfig.cmake` to use `LINK_PUBLIC`.
+
+A much simpler albeit much less flexible approach would be to use drrun `-trace_after_instrs` and `-exit_after_tracing` command line arguments to delimit trace regions. However, this requires knowledge of the exact instruction number to start/stop at, and cannot be used to trace multiple regions.
 
 Another possible solution in the future is to utilize the (as of March 2021, not yet implemented) dynamorio trace delimiting annotations.
 As Derek Bruening (dynamorio developer) notes, annotations would be able to "be compiled into the binary with minimal changes as opposed to linking with drcachesim and DR, and they are finer-grained and could be used to do things while tracing like turn on and off online cache filtering or add labels into the trace demarking regions of interest".
@@ -80,7 +85,7 @@ Therefore it may be worth tracking when the delimiting annotations are implement
 The following issues are related to the delimiting annotations implementation:\
 https://github.com/DynamoRIO/dynamorio/issues/2478 \
 https://github.com/DynamoRIO/dynamorio/issues/3107 \
-https://github.com/DynamoRIO/dynamorio/issues/3995 \
+https://github.com/DynamoRIO/dynamorio/issues/3995
 
 
 ## Using gdb to disassemble and check instructions in the code
