@@ -102,7 +102,22 @@ Spatter, when compiled with optimization level 3, contains scatter/gather instru
 skipping over said instructions, which was discovered with gdb.
 Compiling with less aggressive optimization level 2 instead fixed this problem.
 
+## Validation Of Spatter Gather or Scatter functions
+With the tools outlined here we can do the following: 
+1) Generate code with vectorized scatter/gather instructions (ie, AVX-512 or SVE)
+2) Look at the output of objump -d to get the number of instructions for a particular G/S function, such as `gather_smallbuf`. 
+3) Compile with O2 optimization level to reduce the chance of aggressive code optimization.
+4) Run DynamoRio with the Gather/Scatter function to capture the number of G/S instructions within a specific function and compare with the static analysis of the code. The number may be not exact due to offsets but it should be within the same order of magnitude. 
 
+As an example we can look at the objdump out for `gather_smallbuf`
+```
+objdump small output
+``` 
+
+and compare to output from DR for this function
+```
+DR run commandline and output from the tool. 
+```
 
 
 ## Dynamorio Resources
