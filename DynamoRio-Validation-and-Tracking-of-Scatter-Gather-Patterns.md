@@ -44,12 +44,6 @@ if (NOT DynamoRIO_FOUND)
 endif ()
 
 set_target_properties(spatter PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/${BUILD_DIR}")
-target_link_libraries(spatter LINK_PUBLIC
-	"${DynamoRIO_DIR}/../samples/bin64/libmemtrace_x86_binary.so"
-	"${DynamoRIO_DIR}/../ext/lib64/release/libdrutil.so"
-	"${DynamoRIO_DIR}/../ext/lib64/release/libdrx.so"
-	"${DynamoRIO_DIR}/../ext/lib64/release/libdrreg.so"
-        "${DynamoRIO_DIR}/../ext/lib64/release/libdrmgr.so")
 
 configure_DynamoRIO_standalone(spatter)
 ```
@@ -61,12 +55,23 @@ Once the target application has been built, we can run dynamorio with
 ```
 ./drrun -noinject -c [path/to/desired_client] -- [path/to/target_app] [target app args]
 ```
-Note that `-noinject` is essential because drrun would otherwise inject dynamorio into the target app, which is unnecessary since we have already linked our app with dynamorio. Not including this option will most likely cause a segfault.\
-You may also need to include the directories of the sample client and dependencies in your `LD_LIBRARY_PATH` env, if you chose to link with said sample client and dependencies.
+Note that `-noinject` is essential because drrun would otherwise inject dynamorio into the target app, which is unnecessary since we have already linked our app with dynamorio. Not including this option will most likely cause a segfault where dynamorio "`Cannot correctly handle signal 11 in thread`".
 
+### Example run command:
+```
+~/dynamorio/build/bin64/drrun -noinject -c ~/dynamorio/build/api/bin/libmemtrace_x86_binary.so -- ~/spatter/build_omp_gnu/spatter -pUNIFORM:8:1
+```
+
+Additional Notes:
+- Use the most recent build instead of the 8.0.0-1 release, as there is a bug (fixed in [this](https://github.com/DynamoRIO/dynamorio/commit/418c10ce6982b08d043184aa2969ad795e323fc5) commit)
+where attempting to use the `configure_DynamoRIO_standalone` helper command causes dynamorio to complain about not being able to find the library output directory. Further details regarding building dynamorio can be found [here](https://dynamorio.org/page_building.html).
+- In order to include the sample clients when building dynamorio, use the `BUILD_SAMPLES` cmake flag.\
 Example:
 ```
-LD_LIBRARY_PATH=~/DynamoRIO-Linux-8.0.0-1/samples/bin64/:~/DynamoRIO-Linux-8.0.0-1/ext/lib64/release/ ~/DynamoRIO-Linux-8.0.0-1/bin64/drrun -noinject -c ~/DynamoRIO-Linux-8.0.0-1/samples/bin64/libmemtrace_x86_binary.so -- ~/spatter/build_omp_gnu/spatter -pUNIFORM:8:1
+$ git clone https://github.com/DynamoRIO/dynamorio.git
+$ cd dynamorio && mkdir build && cd build
+$ cmake -DBUILD_SAMPLES=ON ..
+$ make -j
 ```
 
 Another possible solution in the future is to utilize the (as of March 2021, not yet implemented) dynamorio trace delimiting annotations.
