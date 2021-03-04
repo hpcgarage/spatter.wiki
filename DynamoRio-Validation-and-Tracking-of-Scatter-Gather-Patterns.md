@@ -92,10 +92,8 @@ https://github.com/DynamoRIO/dynamorio/issues/3995
 It can be helpful to disassemble your target application to double-check that scatter/gather instructions actually exist within the binary.
 We have several helpful tools at our disposal to achieve this.
 
-The simplest is simply using objdump, which will give the instructions found in your app
-```
-objdump -d [app]
-```
+The simplest is simply using objdump, which will give the instructions found in your app: 
+`objdump -d [app]`
 
 Dynamorio also can be used for disassembly via the static library drdecode. Details can be found [here](https://dynamorio.org/dynamorio_docs/page_standalone.html).
 
