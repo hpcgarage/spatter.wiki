@@ -29,8 +29,6 @@ See [Dynamorio's cmake config file](https://github.com/DynamoRIO/dynamorio/blob/
 for more details.
 Before calling the standalone configuration helper function, we will also want to specify our `RUNTIME_OUTPUT_DIRECTORY` to be
 the directory of where our target application will be built.
-If you are planning on using one of the sample clients along with your target application, it may also be necessary to link
-your application to said sample client along with its dependencies.
 
 ### Example cmake
 
