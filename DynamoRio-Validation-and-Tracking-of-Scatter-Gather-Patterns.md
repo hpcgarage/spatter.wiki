@@ -2,7 +2,9 @@
 Dynamorio provides some sample clients which are particularly useful when aiming to track specific instructions.\
 [opcode_count](https://github.com/DynamoRIO/dynamorio/blob/master/api/samples/opcode_count.cpp) provides a count of a user-specified instruction.
 By default, it tracks the OP_add instruction. The list of available opcodes for tracking within x86 are available is provided [here](https://github.com/DynamoRIO/dynamorio/blob/master/core/ir/x86/opcode.h).
- 
+
+Another option is using the [opcodes](https://github.com/DynamoRIO/dynamorio/blob/master/api/samples/opcodes.c) client,
+which counts all encountered instructions. By default, only the top 15 instructions are displayed, but this can be modified if desired. However, it should be noted that the Dynamorio stack has a limited size, so showing a large number of instruction counts may lead to the message buffer overflowing the stack. Presumably, the execution count of scatter/gather instructions is relatively low compared to other instructions within an application, so modifying the opcodes client to only track s/g instructions may be useful. The dynamorio API provides the [`instr_is_scatter`](https://github.com/DynamoRIO/dynamorio/blob/ed78e2cc187702e66445c9eb5f2e3df479347a49/core/ir/instr.h#L1436) and [`instr_is_gather`](https://github.com/DynamoRIO/dynamorio/blob/ed78e2cc187702e66445c9eb5f2e3df479347a49/core/ir/instr.h#L1443) functions, so we can simply add a check before updating the drx counter.
 ### Using gdb to disassemble and check instructions in the code
 
 
