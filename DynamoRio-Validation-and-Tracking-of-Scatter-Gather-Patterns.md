@@ -104,13 +104,14 @@ Compiling with less aggressive optimization level 2 instead fixed this problem.
 With the tools outlined here we can do the following: 
 1) Generate code with vectorized scatter/gather instructions (ie, AVX-512 or SVE)
 2) Disassemble and run our app with gdb to observe the execution of G/S instructions.
-4) Run DynamoRio with the Gather/Scatter function to capture the number of G/S instructions within a specific function and compare with the static analysis of the code. The number may be not exact due to offsets but it should be within the same order of magnitude. 
+3) Run DynamoRio with the Gather/Scatter function to capture the number of G/S instructions within a specific function and compare with the static analysis of the code. The number may be not exact due to offsets but it should be within the same order of magnitude. 
 
-As an example we compile spatter with the intel compiler (icc) with the following flags
+As an example we compile spatter with the intel compiler (icc) with the following flags:
+Note we compile with O2 optimization level to reduce the chance of aggressive code optimization.
 ```
 FLAGS="-O2 -xCOMMON-AVX512 -g"
 ```
-We compile with O2 optimization level to reduce the chance of aggressive code optimization.
+Using gdb, we disassemble the desired function to set and ignore breakpoints on S/G instructions in order to count the number of executions of said S/G instructions.
 
 ```
 $ gdb ./spatter
@@ -126,7 +127,7 @@ Breakpoint 2 at 0x416a4f: file /nethome/vhuang31/spatter/src/openmp/openmp_kerne
 Will ignore next 999999999 crossings of breakpoint 1.
 (gdb) ignore 2 999999999
 Will ignore next 999999999 crossings of breakpoint 2.
-(gdb) r -pUNIFORM:8:1 -l$((2**24)) -t1 -kGather
+(gdb) r -pUNIFORM:8:1 -l$((2**16)) -t1 -kGather
 [output omitted]
 (gdb) info breakpoints
 Num     Type           Disp Enb Address            What
@@ -140,7 +141,11 @@ Num     Type           Disp Enb Address            What
 
 and compare to output from DR for this function
 ```
-DR run commandline and output from the tool. 
+$ ~/dynamorio/build/bin64/drrun -c ~/trace_analysis/client/build/libcount_client.so -- ~/spatter/build_omp_intel/spatter -pUNIFORM:8:1 -l$((2**16)) -t1 -kGather
+[output truncated]
+Top 15 opcode execution counts in 64-bit AMD64 mode:
+       3456 : vpgatherdq
+     720896 : vgatherqpd
 ```
 
 In this example we will demonstrate how we validated 
