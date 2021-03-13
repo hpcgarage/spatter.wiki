@@ -103,19 +103,47 @@ Compiling with less aggressive optimization level 2 instead fixed this problem.
 ## Validation Of Spatter Gather or Scatter functions
 With the tools outlined here we can do the following: 
 1) Generate code with vectorized scatter/gather instructions (ie, AVX-512 or SVE)
-2) Look at the output of objump -d to get the number of instructions for a particular G/S function, such as `gather_smallbuf`. 
-3) Compile with O2 optimization level to reduce the chance of aggressive code optimization.
+2) Disassemble and run our app with gdb to observe the execution of G/S instructions.
 4) Run DynamoRio with the Gather/Scatter function to capture the number of G/S instructions within a specific function and compare with the static analysis of the code. The number may be not exact due to offsets but it should be within the same order of magnitude. 
 
-As an example we can look at the objdump out for `gather_smallbuf`
+As an example we compile spatter with the intel compiler (icc) with the following flags
 ```
-objdump small output
-``` 
+FLAGS="-O2 -xCOMMON-AVX512 -g"
+```
+We compile with O2 optimization level to reduce the chance of aggressive code optimization.
+
+```
+$ gdb ./spatter
+(gdb) disassemble gather_smallbuf
+[output truncated to show only gather instructions]
+    0x0000000000416a0b <+389>:   vgatherqpd (%r15,%zmm2,8),%zmm3{%k1}
+    0x0000000000416a4f <+457>:   vgatherqpd (%r15,%zmm3,8),%zmm4{%k1}
+(gdb) b *0x0000000000416a0b
+Breakpoint 1 at 0x416a0b: file /nethome/vhuang31/spatter/src/openmp/openmp_kernels.c, line 44.
+(gdb) b *0x0000000000416a4f
+Breakpoint 2 at 0x416a4f: file /nethome/vhuang31/spatter/src/openmp/openmp_kernels.c, line 44.
+(gdb) ignore 1 999999999
+Will ignore next 999999999 crossings of breakpoint 1.
+(gdb) ignore 2 999999999
+Will ignore next 999999999 crossings of breakpoint 2.
+(gdb) r -pUNIFORM:8:1 -l$((2**24)) -t1 -kGather
+[output omitted]
+(gdb) info breakpoints
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x0000000000416a0b in L_gather_smallbuf_20__par_region0_2_0 at /nethome/vhuang31/spatter/src/openmp/openmp_kernels.c:44
+        breakpoint already hit 720896 times
+        ignore next 995183746 hits
+2       breakpoint     keep y   0x0000000000416a4f in L_gather_smallbuf_20__par_region0_2_0 at /nethome/vhuang31/spatter/src/openmp/openmp_kernels.c:44
+        ignore next 999999999 hits
+```
+
 
 and compare to output from DR for this function
 ```
 DR run commandline and output from the tool. 
 ```
+
+In this example we will demonstrate how we validated 
 
 
 ## Dynamorio Resources
