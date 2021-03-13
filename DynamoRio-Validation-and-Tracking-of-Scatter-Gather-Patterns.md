@@ -138,7 +138,6 @@ Num     Type           Disp Enb Address            What
         ignore next 999999999 hits
 ```
 
-
 and compare to output from DR for this function
 ```
 $ ~/dynamorio/build/bin64/drrun -c ~/trace_analysis/client/build/libcount_client.so -- ~/spatter/build_omp_intel/spatter -pUNIFORM:8:1 -l$((2**16)) -t1 -kGather
@@ -148,7 +147,21 @@ Top 15 opcode execution counts in 64-bit AMD64 mode:
      720896 : vgatherqpd
 ```
 
-In this example we will demonstrate how we validated 
+Note that the vpgatherdq instructions occur elsewhere in the app, which can be eliminated via the trace limiting techniques discussed above.
+We can see that both the dynamorio client and gdb report the same number of executed `vgatherqpd`.
+
+Furthermore, we can examine the spatter source code to determine that by default,
+Spatter does 11 runs of the specified length (10 runs + 1 cache warmup run),
+so our expected number of gathers is 2^16 * 11 = 720896,
+which indeed matches up with the numbers dynamorio and gdb report.
+
+
+### Why use dynamorio over gdb?
+Gdb has several disadvantages which are worth considering
+1) Gdb requires manual identification, breakpoint setting, and breakpoint ignoring of individual S/G instructions
+2) Gdb has a maximum of 2^31 - 1 on the number of times it will ignore a breakpoint
+3) Gdb's execution time is significantly longer than dynamorio's; (Running spatter with a length of 2^16 takes gdb roughly a minute, while the dynamorio client takes less than a second. This difference is even more pronounced with larger lengths.) 
+
 
 
 ## Dynamorio Resources
