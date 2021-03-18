@@ -100,6 +100,15 @@ Spatter, when compiled with optimization level 3, contains scatter/gather instru
 skipping over said instructions, which was discovered with gdb.
 Compiling with less aggressive optimization level 2 instead fixed this problem.
 
+## Common Gather/Scatter Instructions for x86 and Arm
+For the most common platforms we work with, x86 and Arm, you would expect to see the following vectorized gather/scatter instructions:
+
+
+VSCATTERDPD, VSCATTERDPS, VSCATTERQPD, VSCATTERQPS for floating point scatter
+
+* [Intel AVX Intrinsics Guide](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=vscatter&avx512techs=AVX512F)
+* [SVE document]
+
 ## Validation Of Spatter Gather or Scatter functions
 With the tools outlined here we can do the following: 
 1) Generate code with vectorized scatter/gather instructions (ie, AVX-512 or SVE)
