@@ -74,6 +74,13 @@ $ make -j
 - Spatter uses `LINK_PUBLIC` to link libraries while dynamorio does not.
 Since all uses of target_link_libraries with a target must be either all-keyword or all-plain, this will cause cmake to refuse to build.
 In order to fix this, change line 1097 of `dynamorio/build/cmake/DynamoRIOConfig.cmake` to use `LINK_PUBLIC`.
+If building a client and using extensions, then line 1481 of `dynamorio/build/cmake/DynamoRIOConfig.cmake`
+will also need to be changed to use `LINK_PUBLIC`.
+- As of March 2021, dynamorio does not support compiling and linking target apps compiled with icc.
+However, it should be safe to simply disable the error message found on line 261 of `dynamorio/build/cmake/DynamoRIOConfig.cmake`,
+and compiling should proceed smoothly.  
+https://groups.google.com/g/dynamorio-users/c/w-VRqWqym28/m/RfqYNYdCAQAJ  
+https://github.com/DynamoRIO/dynamorio/issues/4794  
 
 A much simpler albeit much less flexible approach would be to use drrun `-trace_after_instrs` and `-exit_after_tracing` command line arguments to delimit trace regions. However, this requires knowledge of the exact instruction number to start/stop at, and cannot be used to trace multiple regions.
 
