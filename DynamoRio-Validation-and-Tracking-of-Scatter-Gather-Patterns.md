@@ -77,7 +77,7 @@ In order to fix this, change line 1097 of `dynamorio/build/cmake/DynamoRIOConfig
 If building a client and using extensions, then line 1481 of `dynamorio/build/cmake/DynamoRIOConfig.cmake`
 will also need to be changed to use `LINK_PUBLIC`.
 - As of March 2021, dynamorio does not support compiling and linking target apps compiled with icc.
-However, it should be safe to simply disable the error message found on line 261 of `dynamorio/build/cmake/DynamoRIOConfig.cmake`,
+However, it should be safe to simply disable the error message found on line 261 of `dynamorio/make/DynamoRIOConfig.cmake.in`,
 and compiling should proceed smoothly.  
 https://groups.google.com/g/dynamorio-users/c/w-VRqWqym28/m/RfqYNYdCAQAJ  
 https://github.com/DynamoRIO/dynamorio/issues/4794  
@@ -154,12 +154,12 @@ Num     Type           Disp Enb Address            What
         ignore next 999999999 hits
 ```
 
-and compare to output from DR for this function
+and compare to output from DR with the modified opcodes client on the spatter target application with the dynamorio trace delimited
+to the gather kernel via the start/stop API for this function
 ```
-$ ~/dynamorio/build/bin64/drrun -c ~/trace_analysis/client/build/libcount_client.so -- ~/spatter/build_omp_intel/spatter -pUNIFORM:8:1 -l$((2**16)) -t1 -kGather
+$ ~/dynamorio/build/bin64/drrun -noinject -c ~/trace_analysis/client/build/libcount_client.so -- ~/spatter/build_omp_intel/spatter -pUNIFORM:8:1 -l$((2**16)) -t1 -kGather
 [output truncated]
 Top 15 opcode execution counts in 64-bit AMD64 mode:
-       3456 : vpgatherdq
      720896 : vgatherqpd
 ```
 
