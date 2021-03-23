@@ -81,6 +81,7 @@ However, it should be safe to simply disable the error message found on line 261
 and compiling should proceed smoothly.  
 https://groups.google.com/g/dynamorio-users/c/w-VRqWqym28/m/RfqYNYdCAQAJ  
 https://github.com/DynamoRIO/dynamorio/issues/4794  
+- The dynamorio_intergration branch for spatter serves as an example for delimiting dynamorio traces.
 
 A much simpler albeit much less flexible approach would be to use drrun `-trace_after_instrs` and `-exit_after_tracing` command line arguments to delimit trace regions. However, this requires knowledge of the exact instruction number to start/stop at, and cannot be used to trace multiple regions.
 
