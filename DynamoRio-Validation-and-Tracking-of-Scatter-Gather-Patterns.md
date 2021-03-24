@@ -112,10 +112,16 @@ Compiling with less aggressive optimization level 2 instead fixed this problem.
 For the most common platforms we work with, x86 and Arm, you would expect to see the following vectorized gather/scatter instructions:
 
 
-VSCATTERDPD, VSCATTERDPS, VSCATTERQPD, VSCATTERQPS for floating point scatter
+VSCATTERDPD, VSCATTERDPS, VSCATTERQPD, VSCATTERQPS for floating point scatter  
+VPSCATTERDD, VPSCATTERDQ, VPSCATTERQD, VPSCATTERQQ for scatters  
+VGATHERDPD, VGATHERDPS, VGATHERQPD, VGATHERQPS for floating point gathers  
+VPGATHERDD, VPGATHERDQ, VPGATHERQD, VPGATHERQQ for gathers  
 
 * [Intel AVX Intrinsics Guide](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#text=vscatter&avx512techs=AVX512F)
 * [SVE document]
+* [Intel 64 and IA-32 Architectures Software Developer’s Manual Volume 2 (2A, 2B, 2C & 2D): Instruction Set Reference, A-Z](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-instruction-set-reference-manual-325383.pdf)  
+Pages 5-251 through 5-285 for Gather instructions
+Pages 5-575 for Scatter instructions
 
 ## Validation Of Spatter Gather or Scatter functions
 With the tools outlined here we can do the following: 
