@@ -113,10 +113,13 @@ For the most common platforms we work with, x86 and Arm, you would expect to see
 
 floating point scatters:  
 VSCATTERDPD, VSCATTERDPS, VSCATTERQPD, VSCATTERQPS  
+
 scatters:  
 VPSCATTERDD, VPSCATTERDQ, VPSCATTERQD, VPSCATTERQQ  
+
 floating point gathers:  
 VGATHERDPD, VGATHERDPS, VGATHERQPD, VGATHERQPS  
+
 gathers:  
 VPGATHERDD, VPGATHERDQ, VPGATHERQD, VPGATHERQQ  
 
