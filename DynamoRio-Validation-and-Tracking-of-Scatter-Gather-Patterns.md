@@ -129,7 +129,7 @@ Note that dynamorio does not support sparse gathers.
 * [SVE document]
 * [Intel 64 and IA-32 Architectures Software Developer’s Manual Volume 2 (2A, 2B, 2C & 2D): Instruction Set Reference, A-Z](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-instruction-set-reference-manual-325383.pdf)  
 Pages 5-251 through 5-285 for Gather instructions  
-Pages 5-575 for Scatter instructions  
+Pages 5-544 through 5-553 for Scatter instructions  
 
 ## Validation Of Spatter Gather or Scatter functions
 With the tools outlined here we can do the following: 
