@@ -76,12 +76,12 @@ $ mkdir build
 $ cd build/
 $ cmake -DDynamoRIO_DIR=[dynamorio_path]/cmake/ ..
 $ make
-$ ./DynamoRIO-Linux-8.0.0-1/bin64/drrun -noinject -c ./trace_analysis/client/build/libcount_client.so -- ./spatter/build_omp_intel/spatter -t1 -pUNIFORM:8:1
+$ ./DynamoRIO-Linux-8.0.18895/bin64/drrun -noinject -c ./trace_analysis/client/build/libcount_client.so -- ./spatter/build_omp_intel/spatter -t1 -pUNIFORM:8:1
 ```
 
 Histogram Instructions
 ```
 $ touch out.log
-$ ./DynamoRIO-Linux-8.0.0-1/bin64/drrun -noinject -c ./trace_analysis/client/build/libcount_client.so -- ./spatter/build_omp_intel/spatter -t1 -pUNIFORM:8:1 &> out.log
+$ ./DynamoRIO-Linux-8.0.18895/bin64/drrun -noinject -c ./trace_analysis/client/build/libcount_client.so -- ./spatter/build_omp_intel/spatter -t1 -pUNIFORM:8:1 &> out.log
 $ python3 ./trace_analysis/histogram/generate_histogram.py out.log
 ```
