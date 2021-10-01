@@ -22,13 +22,13 @@ $ vim DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake
 On line 533, comment out the lines which say
 ```
 _DR_identify_clang() 
-if (NOT CMAKE_COMPILER_IS_GNUCC) 
-  # Our linker script is GNU-specific 
-  message(FATAL_ERROR "DynamoRIO's CMake configuration only supports the GNU linker on Linux") 
-endif (NOT CMAKE_COMPILER_IS_GNUCC) 
+#if (NOT CMAKE_COMPILER_IS_GNUCC) 
+#  # Our linker script is GNU-specific 
+#  message(FATAL_ERROR "DynamoRIO's CMake configuration only supports the GNU linker on Linux") 
+#endif (NOT CMAKE_COMPILER_IS_GNUCC) 
 ```
 
-On line 1101, change that line that says 
+On line 1106, change that line that says 
 `target_link_libraries(${target} dynamorio)`
 to 
 `target_link_libraries(${target} LINK_PUBLIC dynamorio)` 
