@@ -33,6 +33,15 @@ On line 1106, change that line that says
 to 
 `target_link_libraries(${target} LINK_PUBLIC dynamorio)` 
 
+One line 1490, update the line that says
+```
+if (NOT DynamoRIO_EXT_${extname}_NOLIB)
+          target_link_libraries(${target} ${extname})
+endif (NOT DynamoRIO_EXT_${extname}_NOLIB)
+```
+to 
+`target_link_libraries(${target} LINK_PUBLIC ${extname})`
+
 ### Check out and build Spatter
 We link Spatter with DynamoRio using the modified version of the toolchain from above:
 
