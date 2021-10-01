@@ -42,32 +42,9 @@ $ cd ../../
 $ ./DynamoRIO-Linux-8.0.18895/bin64/drrun -noinject -c ./DynamoRIO-Linux-8.0.18895/samples/bin64/libopcodes.so -- ./spatter/build_omp_intel/spatter -pUNIFORM:8:1 -t1
 ```
 
-
-
 ### **Trace register states**
 
-Download latest version build of Dynamorio (Dynamorio-Linux) 
-https://github.com/DynamoRIO/dynamorio/releases/tag/cronbuild-8.0.18895 
-
-``` 
-$ tar –xvf DynamoRIO-Linux-8.0.18895.tar.gz 
-$ git clone https://github.com/hpcgarage/spatter.git
-$ cd spatter
-$ vim configure/configure_omp_intel
 ```
-Uncomment the following line and change `-O3` to `-O2`
-```
-#Cross-platform but with AVX (KNL, SKL and newer)
-#FLAGS="-O3 -xCOMMON-AVX512"
-```
-Comment out the following line
-```
-#Disable flag that reports on cpu dispatch
-FLAGS="-O3 -std=c99 -diag-disable=15009"
-```
-```
-$ . /tools/misc/env/spatter_build.sh
-$ ./configure/configure_omp_intel
 $ git clone https://github.com/hpcgarage/trace_analysis.git
 $ cd trace_analysis
 $ git checkout dynamorio_client
@@ -76,4 +53,5 @@ $ mkdir build
 $ cd build/
 $ cmake -DDynamoRIO_DIR=[dynamorio_path]/cmake/ ..
 $ make
+$ ./DynamoRIO-Linux-8.0.0-1/bin64/drrun -noinject -c ./trace_analysis/client/build/libcount_client.so -- ./spatter/build_omp_intel/spatter -t1 -pUNIFORM:8:1
 ```
