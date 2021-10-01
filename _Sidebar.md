@@ -9,3 +9,4 @@
 * [STREAM as a Baseline](STREAM)
 * [Troubleshooting Cray Boxes](Troubleshooting-Cray-Boxes)
 * [DynamoRio Tracking of Scatter-Gather](DynamoRio-Validation-and-Tracking-of-Scatter-Gather-Patterns)
+* [Spatter on ARM](Spatter-on-ARM)
