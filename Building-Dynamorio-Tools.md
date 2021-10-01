@@ -1,6 +1,6 @@
 Machine used: flubber3.crnch.gatech.edu 
 
-### **Trace Delimiting**
+### Download Tools and Repos
 
 Download latest version build of Dynamorio (Dynamorio-Linux) 
 https://github.com/DynamoRIO/dynamorio/releases/tag/cronbuild-8.0.18895 
@@ -8,14 +8,12 @@ https://github.com/DynamoRIO/dynamorio/releases/tag/cronbuild-8.0.18895
 ``` 
 $ wget https://github.com/DynamoRIO/dynamorio/releases/download/cronbuild-8.0.18895/DynamoRIO-Linux-8.0.18895.tar.gz
 $ tar –xvf DynamoRIO-Linux-8.0.18895.tar.gz 
-$ git clone https://github.com/hpcgarage/spatter.git 
-$ cd spatter/ 
-$ git checkout dynamorio_integration 
-$ . /tools/misc/env/spatter_build.sh 
-$ vim ./configure/configure_omp_intel
+# Download Spatter repo
+$ git clone https://github.com/hpcgarage/spatter.git
 ```
 
-On line 41, change `-D DynamoRIO_DIR=~/dynamorio/build/cmake \` to where the dynamorio cmake dir is located 
+
+### Edit DynamoRio cmake config files
 
 ```
 $ vim DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake 
@@ -35,12 +33,27 @@ On line 1101, change that line that says
 to 
 `target_link_libraries(${target} LINK_PUBLIC dynamorio)` 
 
+### Check out and build Spatter
+We link Spatter with DynamoRio using the modified version of the toolchain from above:
+
 ```
-$ ./configure/configure_omp_intel
-$ cd ./build_omp_intel
-$ make
+$ cd spatter/ 
+# Check out the DR branch
+$ git checkout dynamorio_integration 
+# Set path to Intel compilers
+$ . /tools/misc/env/spatter_build.sh 
+
+#export DYNAMORIO_ROOT=<directory_where_DR_is_installed>
+export DYNAMORIO_ROOT=~/DynamoRIO-Linux-8.0.18895/
+```
+
+Configure and build Spatter
+```
+$ ./configure/configure_intel_dynamorio
+$ cd ./build_intel_dynamorio
+$ make -j
 $ cd ../../
-$ ./DynamoRIO-Linux-8.0.18895/bin64/drrun -noinject -c ./DynamoRIO-Linux-8.0.18895/samples/bin64/libopcodes.so -- ./spatter/build_omp_intel/spatter -pUNIFORM:8:1 -t1
+$ ./DynamoRIO-Linux-8.0.18895/bin64/drrun -noinject -c ./DynamoRIO-Linux-8.0.18895/samples/bin64/libopcodes.so -- ./spatter/build_intel_dynamorio/spatter -pUNIFORM:8:1 -t1
 ```
 
 ### **Trace register states**
