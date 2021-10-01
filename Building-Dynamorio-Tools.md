@@ -6,6 +6,7 @@ Download latest version build of Dynamorio (Dynamorio-Linux)
 https://github.com/DynamoRIO/dynamorio/releases/tag/cronbuild-8.0.18895 
 
 ``` 
+$ wget https://github.com/DynamoRIO/dynamorio/releases/download/cronbuild-8.0.18895/DynamoRIO-Linux-8.0.18895.tar.gz
 $ tar –xvf DynamoRIO-Linux-8.0.18895.tar.gz 
 $ git clone https://github.com/hpcgarage/spatter.git 
 $ cd spatter/ 
@@ -20,7 +21,7 @@ On line 41, change `-D DynamoRIO_DIR=~/dynamorio/build/cmake \` to where the dyn
 $ vim DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake 
 ```
 
-On line 533, delete the lines which say
+On line 533, comment out the lines which say
 ```
 _DR_identify_clang() 
 if (NOT CMAKE_COMPILER_IS_GNUCC) 
