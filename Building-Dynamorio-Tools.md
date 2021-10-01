@@ -16,6 +16,12 @@ $ git clone https://github.com/hpcgarage/spatter.git
 ### Edit DynamoRio cmake config files
 
 ```
+git clone https://github.com/hpcgarage/trace_analysis.git
+patch -u -b DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake -i trace_analysis/dynamorio_cmake.patch
+```
+
+#### Manual editing of files (only if not using patch)
+```
 $ vim DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake 
 ```
 
