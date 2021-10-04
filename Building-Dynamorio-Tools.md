@@ -1,4 +1,4 @@
-Machine used: flubber3.crnch.gatech.edu 
+Machine used: flubber3
 
 ### Download Tools and Repos
 
