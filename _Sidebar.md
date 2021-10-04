@@ -8,5 +8,8 @@
 * [Related Benchmarks](Related-Benchmarks)
 * [STREAM as a Baseline](STREAM)
 * [Troubleshooting Cray Boxes](Troubleshooting-Cray-Boxes)
-* [DynamoRio Tracking of Scatter-Gather](DynamoRio-Validation-and-Tracking-of-Scatter-Gather-Patterns)
 * [Spatter on ARM](Spatter-on-ARM)
+
+### DynamoRio G/S Tools
+* [Building DynamoRio G/S Tools]()
+* [DynamoRio Tracking of Scatter-Gather](DynamoRio-Validation-and-Tracking-of-Scatter-Gather-Patterns)
