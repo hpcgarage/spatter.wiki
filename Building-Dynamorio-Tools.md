@@ -20,7 +20,9 @@ git clone https://github.com/hpcgarage/trace_analysis.git
 patch -u -b DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake -i trace_analysis/dynamorio_cmake.patch
 ```
 
-#### Manual editing of files (only if not using patch)
+#### Manual editing of DynamoRio config files 
+**Note: This step is only needed if you are not using the patch above!**
+
 ```
 $ vim DynamoRIO-Linux-8.0.18895/cmake/DynamoRIOConfig.cmake 
 ```
