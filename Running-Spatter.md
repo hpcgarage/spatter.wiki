@@ -1,4 +1,6 @@
-_Last updated: March 30th, 2019_
+## Basic Spatter Execution
+
+### More detailed specification
 
 While we eventually plan to script these selections, it is useful to understand how Spatter allocates buffer space to know the max data size and sparsity you can use on a specific system. 
 
