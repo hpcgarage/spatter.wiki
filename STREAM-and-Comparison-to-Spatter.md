@@ -1,3 +1,5 @@
+
+
 Supposedly the max BW for this part is ~119 GB/s so PRS seems a bit closer in this sense.
 
 #Hive STREAM and nstream results 
