@@ -12,7 +12,7 @@
 
 ## Related Work
 * [Related Benchmarks](Related-Benchmarks)
-* [STREAM as a Baseline](STREAM)
+* [STREAM as a Baseline](STREAM-and-Comparison-to-Spatter)
 * [Troubleshooting Cray Boxes](Troubleshooting-Cray-Boxes)
 * [Spatter on ARM](Spatter-on-ARM)
 
