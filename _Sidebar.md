@@ -11,6 +11,7 @@
 
 
 ## Related Work
+* [Architecture Background for Spatter](Architecture-Background)
 * [Related Benchmarks](Related-Benchmarks)
 * [STREAM as a Baseline](STREAM-and-Comparison-to-Spatter)
 * [Troubleshooting Cray Boxes](Troubleshooting-Cray-Boxes)
