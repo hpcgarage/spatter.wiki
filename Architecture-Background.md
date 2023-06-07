@@ -4,10 +4,21 @@ Where can users find more information on the following:
 
 ## Cache design and eviction policies, external memories
 - Cache [explained](https://aws.amazon.com/caching/)
-  - Cache refers to high-speed data storage that typically represents a smaller subset of a larger set of data
+  - Cache refers to high-speed data storage that typically represents a smaller subset of a larger set of data.
   - Cache is useful because it makes the retrieval of certain information extremely fast. The application does not need to go to primary storage every time if the data needed is found in the cache. 
   - Cache allows for the continuous and efficient reuse of data 
 - CPU Cache [here](https://www.youtube.com/watch?v=yi0FhRqDJfo&ab_channel=PowerCertAnimatedVideos)
+  - CPU cache refers to the cache memory that is used by the CPU
+  - CPU cache holds common data that the CPU will likely need to repeatedly access. 
+  - For certain data, CPU checks CPU cache memory first. If data is not found in CPU cache memory, CPU looks at the slower DRAM for the data.
+  - IF CPU can find what it needs on the CPU cache, the CPU will able to perform faster.  
+  - Many times, the CPU is so fast that the CPU is limited by the rate that it can retrieve data, not by its computational speed. 
+  - CPU Cache uses SRAM(Static RAM), which is more expensive but is much faster than DRAM(Dynamic RAM). When people talk about a computer's memory, they are typically referring to DRAM; they just call it RAM. Unlike DRAM, Static RAM does not have to be constantly refreshed. Hence, it is much faster. 
+  - Three types of CPU Cache
+  - Level 1 Cache(Primary Cache) is located on the processor itself and runs at the same speed as the CPU. It is the fastest cache on the computer. 
+  - Level 2 Cache(External Cache) is meant to catch the data requests that the CPU could not find on the Level 1 cache. If the CPU cannot find the data it needs on the Level 1 cache, it will look at the Level 2 cache for that data. 
+  - Level 3 Cache is used to catch data requests that were not caught by the Level 2 cache. If the data is not found in Level 3 cache, the CPU will look to the slower DRAM for that data. 
+  - In modern computers, all three Levels of Cache are located on the processor. Level 3 is referred to as shared cache because it is shared between the cores of the CPU. Each core typically has its own Level 1 cache and Level 2 cache. 
 
 - Cache design and eviction policies article can be found [here](https://dfordebugging.wordpress.com/2022/08/17/database-caching-strategies/)
 
