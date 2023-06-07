@@ -31,7 +31,7 @@ Where can users find more information on the following:
   - Write Through: This operation is meant for writing data, not reading it. It occurs when the application makes a request to write new data or This operation always results in a cache hit, and the cache will either update its entries or create a new entry for the data. Then the cache will update the primary data storage. 
   - Write Around: This technique is similar to write through cache, but data is written directly to permanent storage, bypassing the cache. This can reduce the cache being flooded with write operations that will not subsequently be re-read, but has the disadvantage that a read request for recently written data will create a “cache miss” and must be read from slower back-end storage and experience higher latency.
   - Write Back: Very similar to write through, but for a Write Back operation, the database is not updated at the same time as the cache. Rather, the database is updated at predefined intervals of time. 
-Eviction Polices - 
+- Eviction Polices: 
 ## How prefetchers work
 ## How CPU and GPU caches differ
 
