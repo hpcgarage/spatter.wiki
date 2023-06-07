@@ -21,12 +21,17 @@ Where can users find more information on the following:
   - In modern computers, all three Levels of Cache are located on the processor. Level 3 is referred to as shared cache because it is shared between the cores of the CPU. Each core typically has its own Level 1 cache and Level 2 cache. 
 
 - Cache design and eviction policies article can be found [here](https://dfordebugging.wordpress.com/2022/08/17/database-caching-strategies/)
- - Important Cache terminology: Cache hit and Cache miss
-   - Cache hit is when the data that is being requested is successfully retrieved from the cache
-   - Cache miss is when the data that is being requested is not in the cache memory and that data must be retrieved elsewhere
- - 
-
-
+  - Important Cache terminology: Cache hit and Cache miss
+  - Cache hit is when the data that is being requested is successfully retrieved from the cache
+  - Cache miss is when the data that is being requested is not in the cache memory and that data must be retrieved elsewhere
+  - In general, data that is not changed very often but is read very often should be stored in cache
+  - Cache dating accessing strategies: Cache Aside(lazy loading), Read Through, Write Through, Write Around
+  - Cache Aside: If a Cache hit occurs, the data will be returned to the application that requested that data. If a Cache miss occurs, the application will look to the database, update the cache with that new data, and then return that data to the application
+  - Read Through: If a Cache hit occurs, the data will be returned to the application. If a Cache miss occurs, the cache will look at the database for the data. Then, the cache will update itself with the data, and then the cache will return that data. 
+  - Write Through: This operation is meant for writing data, not reading it. It occurs when the application makes a request to write new data or This operation always results in a cache hit, and the cache will either update its entries or create a new entry for the data. Then the cache will update the primary data storage. 
+  - Write Around: This technique is similar to write through cache, but data is written directly to permanent storage, bypassing the cache. This can reduce the cache being flooded with write operations that will not subsequently be re-read, but has the disadvantage that a read request for recently written data will create a “cache miss” and must be read from slower back-end storage and experience higher latency.
+  - Write Back: Very similar to write through, but for a Write Back operation, the database is not updated at the same time as the cache. Rather, the database is updated at predefined intervals of time. 
+Eviction Polices - 
 ## How prefetchers work
 ## How CPU and GPU caches differ
 
