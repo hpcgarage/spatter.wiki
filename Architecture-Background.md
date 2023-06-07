@@ -21,7 +21,7 @@ Where can users find more information on the following:
   - In modern computers, all three Levels of Cache are located on the processor. Level 3 is referred to as shared cache because it is shared between the cores of the CPU. Each core typically has its own Level 1 cache and Level 2 cache. 
 
 - Cache design and eviction policies article can be found [here](https://dfordebugging.wordpress.com/2022/08/17/database-caching-strategies/)
-  - Important Cache terminology: Cache hit and Cache miss
+ - Important Cache terminology: Cache hit and Cache miss
    - Cache hit is when the data that is being requested is successfully retrieved from the cache
    - Cache miss is when the data that is being requested is not in the cache memory and that data must be retrieved elsewhere
  - 
