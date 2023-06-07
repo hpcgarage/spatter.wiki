@@ -4,6 +4,8 @@ Where can users find more information on the following:
 
 ## Cache design and eviction policies, external memories
 - Cache [explained](https://www.youtube.com/watch?v=6FyXURRVmR0&ab_channel=SimplyExplained)
+  - F
+  -
 
 - CPU Cache [here](https://www.youtube.com/watch?v=yi0FhRqDJfo&ab_channel=PowerCertAnimatedVideos)
 
