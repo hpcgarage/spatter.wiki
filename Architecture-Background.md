@@ -36,7 +36,7 @@ Where can users find more information on the following:
   - Least Frequently Used(LFU): This eviction policy removes the values that were accessed the least amount of times.
   - Most Recently Used(MRU): This eviction policy removes the values that were most recently used. 
   - Most Frequently Used(MFU): This eviction policy removes the values that were accessed the greatest number of times. 
-- External Memories: 
+- DRAM(Dynamic Random Access Memory): 
 ## How prefetchers work
 ## How CPU and GPU caches differ
 
