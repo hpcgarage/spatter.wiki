@@ -37,12 +37,26 @@ Where can users find more information on the following:
   - Most Recently Used(MRU): This eviction policy removes the values that were most recently used. 
   - Most Frequently Used(MFU): This eviction policy removes the values that were accessed the greatest number of times. 
 - DRAM(Dynamic Random Access Memory): 
- - Dynamic Random Access Memory (DRAM) is a type of memory that is used in computers and other digital electronic devices. It's called "dynamic" because it needs to be continually refreshed to retain the information stored in it. This is in contrast to Static Random Access Memory (SRAM), which does not need to be refreshed.
- - Each bit of data in a DRAM is stored as a presence or absence of electric charge in a single capacitor within an integrated circuit. The capacitor can either be charged or discharged; these two states are taken to represent the two values of a bit, conventionally called 0 and 1.
- - The electric charge in the capacitors slowly leaks away, so without intervention, the data on the chip would soon be lost. To prevent this, DRAM needs to be periodically refreshed, reading the charge levels and recharging capacitors as needed. This refresh process is the defining characteristic of dynamic random access memory.
- - DRAM is used for the main memory in computing devices because it is cheap and has a high density, meaning it can store a large amount of data in a small physical space. However, its need for constant refreshing does make it slower and less efficient than other types of memory like SRAM.
+  - Dynamic Random Access Memory (DRAM) is a type of memory that is used in computers and other digital electronic devices. It's called "dynamic" because it needs to be continually refreshed to retain the information stored in it. This is in contrast to Static Random Access Memory (SRAM), which does not need to be refreshed.
+  - Each bit of data in a DRAM is stored as a presence or absence of electric charge in a single capacitor within an integrated circuit. The capacitor can either be charged or discharged; these two states are taken to represent the two values of a bit, conventionally called 0 and 1.
+  - The electric charge in the capacitors slowly leaks away, so without intervention, the data on the chip would soon be lost. To prevent this, DRAM needs to be periodically refreshed, reading the charge levels and recharging capacitors as needed. This refresh process is the defining characteristic of dynamic random access memory.
+  - DRAM is used for the main memory in computing devices because it is cheap and has a high density, meaning it can store a large amount of data in a small physical space. However, its need for constant refreshing does make it slower and less efficient than other types of memory like SRAM.
+ - DRAM allows random access to any memory location, meaning that individual memory cells can be accessed in any order, without the need to sequentially read or write through the entire memory. This makes DRAM much faster compared to other storage options like magnetic tapes or optical disks.
+
 ## How prefetchers work
+ -
 ## How CPU and GPU caches differ
+  - CPU and GPU: These are both types of "brains" in your computer. The CPU (Central Processing Unit) is like the main boss, who handles a wide variety of tasks and can switch between them quickly. The GPU (Graphics Processing Unit) is more like a specialist, who is really good at doing one type of job (like rendering video or playing games) but does it for a lot of data at once.
+
+  - Cache: This is like a small memory bank where the CPU or GPU stores data that it needs to use often or imminently. It's faster to get data from the cache than it is to get it from the computer's main memory (RAM).
+
+  - Cache Size and Structure: The CPU has a more complex and bigger cache because it needs to handle many different tasks and switch between them quickly. The GPU has a simpler, smaller cache because it's doing lots of similar operations all at once. It's like having a big, versatile toolbox (CPU) versus having a smaller box with lots of the same tool (GPU).
+
+  - Cache Coherency: When different parts of the CPU are working on the same task, they need to share information. The CPU's cache is "coherent," meaning that it makes sure everyone has the same, up-to-date information. The GPU's cores usually work independently on different parts of data, so its cache doesn't have to be coherent -- each worker (core) has its own set of tools (cache).
+
+  - Cache Usage: The CPU uses its cache to store data it will need soon to do its tasks quickly. The GPU uses its cache to store data that a lot of its cores will use at the same time, like when you're playing a game and the GPU needs to render lots of similar images.
+
+  - So, in a nutshell, the CPU and GPU use their caches in different ways because they're designed to do different kinds of jobs: the CPU is the all-rounder, while the GPU is the specialist.
 
 ## memory coalescing support (GPUs, A64FX)
 
