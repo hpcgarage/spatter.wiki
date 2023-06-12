@@ -37,6 +37,10 @@ Where can users find more information on the following:
   - Most Recently Used(MRU): This eviction policy removes the values that were most recently used. 
   - Most Frequently Used(MFU): This eviction policy removes the values that were accessed the greatest number of times. 
 - DRAM(Dynamic Random Access Memory): 
+ - Dynamic Random Access Memory (DRAM) is a type of memory that is used in computers and other digital electronic devices. It's called "dynamic" because it needs to be continually refreshed to retain the information stored in it. This is in contrast to Static Random Access Memory (SRAM), which does not need to be refreshed.
+ - Each bit of data in a DRAM is stored as a presence or absence of electric charge in a single capacitor within an integrated circuit. The capacitor can either be charged or discharged; these two states are taken to represent the two values of a bit, conventionally called 0 and 1.
+ - The electric charge in the capacitors slowly leaks away, so without intervention, the data on the chip would soon be lost. To prevent this, DRAM needs to be periodically refreshed, reading the charge levels and recharging capacitors as needed. This refresh process is the defining characteristic of dynamic random access memory.
+ - DRAM is used for the main memory in computing devices because it is cheap and has a high density, meaning it can store a large amount of data in a small physical space. However, its need for constant refreshing does make it slower and less efficient than other types of memory like SRAM.
 ## How prefetchers work
 ## How CPU and GPU caches differ
 
