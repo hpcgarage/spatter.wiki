@@ -44,7 +44,13 @@ Where can users find more information on the following:
  - DRAM allows random access to any memory location, meaning that individual memory cells can be accessed in any order, without the need to sequentially read or write through the entire memory. This makes DRAM much faster compared to other storage options like magnetic tapes or optical disks.
 
 ## How prefetchers work
- -
+  - A prefetcher in computing is a component that helps speed up the data retrieval process. It's like a predictive tool that anticipates the data or instructions the processor (CPU) will need next and fetches it from the main memory to the cache in advance.
+
+  - The main goal of prefetching is to hide the latency, or delay, of fetching data from the main memory. The idea is to have the data ready in the cache by the time the CPU needs it, so it can continue its work without having to wait.
+
+  - Prefetching can be managed by hardware, software, or a combination of both. Hardware prefetchers are built into the CPU and operate automatically, while software prefetching involves using special instructions in the code to fetch data ahead of time.
+
+  - While prefetching can greatly improve system performance by reducing wait times for data, it can be tricky to get right. The prefetcher needs to accurately predict which data will be needed, when it will be needed, and fetch it without using up too much memory bandwidth or cache space. If it fetches the wrong data or fetches it at the wrong time, it can actually slow things down instead of speeding them up.
 ## How CPU and GPU caches differ
   - CPU and GPU: These are both types of "brains" in your computer. The CPU (Central Processing Unit) is like the main boss, who handles a wide variety of tasks and can switch between them quickly. The GPU (Graphics Processing Unit) is more like a specialist, who is really good at doing one type of job (like rendering video or playing games) but does it for a lot of data at once.
 
