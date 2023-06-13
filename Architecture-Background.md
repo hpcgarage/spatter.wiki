@@ -65,6 +65,8 @@ Where can users find more information on the following:
   - So, in a nutshell, the CPU and GPU use their caches in different ways because they're designed to do different kinds of jobs: the CPU is the all-rounder, while the GPU is the specialist.
 
 ## memory coalescing support (GPUs, A64FX)
+  - Memory coalescing is like organizing data into neat, easy-to-reach shelves. In powerful computer processors, like in GPUs and the A64FX chip, it's faster to grab data when it's lined up neatly in memory, rather than scattered around. "Memory coalescing support" means these processors have special ways to help line up the data for faster access.
+  - If the data pieces are scattered around in different places in memory, the processor has to spend more time getting each piece of data separately, slowing things down. This is like having to run around the library to different shelves to get each book. So, when we talk about "memory coalescing support", it means the processor and/or its programming tools have ways to help arrange or access data so it's more like the books on one shelf, speeding up the work.
 
 # Resources for Further Reading
 * https://en.algorithmica.org/hpc/cpu-cache/
