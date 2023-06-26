@@ -73,7 +73,12 @@ To effectively use Spatter, users will need to have some familiarity with some i
   - If the data pieces are scattered around in different places in memory, the processor has to spend more time getting each piece of data separately, slowing things down. This is like having to run around the library to different shelves to get each book. So, when we talk about "memory coalescing support", it means the processor and/or its programming tools have ways to help arrange or access data so it's more like the books on one shelf, speeding up the work.
   - When a group of threads (basic units of execution in parallel processing) running on these cores try to access memory simultaneously, it's most efficient if they access consecutive memory addresses. This is because memory is often accessed in blocks or "words" of a certain size, not individual bytes.
 
-# Resources for Further Reading
-* https://en.algorithmica.org/hpc/cpu-cache/
+## Resources for Further Reading
+
+* [RAM & CPU Cache - Algorithmica Free EBook](https://en.algorithmica.org/hpc/cpu-cache/)
 * Hennessy and Patterson - Chapter 2 - Memory Hierarchies
-* Memory Systems: Cache, DRAM, Disk
+* Memory Systems: Cache, DRAM, Disk - Available via [GT Library](https://galileo-gatech.primo.exlibrisgroup.com/discovery/fulldisplay?context=L&context=L&vid=01GALI_GIT:GT&vid=01GALI_GIT&docid=cdi_skillsoft_books24x7_bke00032324&tab=default_tab&lang=en) or [O'Reilley Books](https://www.oreilly.com/library-access/?next=/library/view/Memory-systems-cache,/9780123797513/)
+
+## Video Lectures
+
+* 
