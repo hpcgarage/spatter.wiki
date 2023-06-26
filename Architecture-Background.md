@@ -1,6 +1,10 @@
-This page is under construction:
+To effectively use Spatter, users will need to have some familiarity with some important computer architecture and organization topics that include but are not limited to:
 
-Where can users find more information on the following:
+1) What does the memory organization of a modern CPU and GPU look like?
+    * Caches, on-board High Bandwidth Memories (HBM) and DRAM
+2) How do caches work and why are they different for CPU and GPU platforms?
+3) What does a CPU prefetcher do and how does it improve performance? 
+4) What do we mean when we say memory accesses are coalesced, and how does this affect gather/scatter operations?
 
 ## Cache design and eviction policies, DRAM
 - Cache [explained](https://aws.amazon.com/caching/)
