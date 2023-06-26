@@ -6,7 +6,30 @@ To effectively use Spatter, users will need to have some familiarity with some i
 3) What does a CPU prefetcher do and how does it improve performance? 
 4) What do we mean when we say memory accesses are coalesced, and how does this affect gather/scatter operations?
 
-## Cache design and eviction policies, DRAM
+## Memory Organization of a Modern CPU
+
+CPUs have larger, multi-level caches and rely on larger amounts of DRAM.
+
+Block diagram of basic CPU memory system
+
+CPU
+L1
+L2
+(Usally) Shared L3
+DRAM
+
+## Memory Organization of a Modern GPU
+
+GPUs have smaller caches and tend to have stacked HBMs.
+
+GPU SM (core equivalent)
+L1
+Sometimes L2
+HBM
+
+## How Hardware Caches Work 
+
+Cache design and eviction policies, DRAM
 - Cache [explained](https://aws.amazon.com/caching/)
   - Cache refers to high-speed data storage that typically represents a smaller subset of a larger set of data.
   - Cache is useful because it makes the retrieval of certain information extremely fast. The application does not need to go to primary storage every time if the data needed is found in the cache. 
