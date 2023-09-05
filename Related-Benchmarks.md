@@ -164,3 +164,5 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [BenchIT](https://tu-dresden.de/zih/forschung/projekte/benchit/)
 
 [ParRes: Parallel Research Kernels](https://github.com/ParRes/Kernels)
+
+[RAJAPerf](https://github.com/LLNL/RAJAPerf)
