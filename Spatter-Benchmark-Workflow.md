@@ -5,7 +5,11 @@
 ## 1	OVERVIEW
 Memory analysis of an application typically involves identifying specific areas within the application where memory operations are the biggest contributors to application latency.  For the purposes of Spatter benchmarking these areas represent a significant number of sparce memory accesses via gather and scatter instructions.  We can use Spatter to identify how the gather/scatter instructions in these hot spots are impacted by various changes such as those to the application code, compiler, memory hierarchy, CPU or GPU architecture.  To do this we will use the Spatter benchmarking tool to extract memory bandwidth metrics and compare them among platforms as we perform these changes.  
 
-The first step in this process is therefore to identify application hotspots containing gather or scatter instructions.  Secondly, generate memory traces which capture these accesses.  Thirdly, we will use these traces to generate concise gather/scatter patterns representing these accesses.  Fourthly, we will pass the associated application patterns to Spatter which will compute metrics and finally compare the metrics across spatter runs for the application.  
+* The first step in this process is therefore to identify application hotspots containing gather and/or scatter instructions. 
+* Secondly, generate memory traces which capture these accesses.  
+* Thirdly, we will use these traces to generate concise gather/scatter patterns representing these accesses.  
+* Fourthly, we will pass the associated application patterns to Spatter which will compute metrics 
+* And finally, we will compare the metrics across spatter runs for the application as we change the platform.  
 
 ## 2	IDENTIFYING HOT SPOTS
 In order to identify memory hot spots, we will need to profile an execution of the target application.  This can be done with a performance analyzer such as Intel’s VTune.
