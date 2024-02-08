@@ -86,7 +86,7 @@ To generate a Spatter pattern specification using gs_patterns we will need to fi
 gs_patterns <roitrace.##.func.bin.gz> <binary>
 ```
 
-Please note, gs_patterns requires the application binary to contain debug symbols.  The output of gs_patterns is a pattern specification in the form of a json file.  The JSON file is named according to the provided trace file but with a “.json” extension.  The JSON file can be passed directly to Spatter in order to report bandwidth (see Section 5).
+Please note, gs_patterns requires the application binary to contain debug symbols.  The output of gs_patterns is a pattern specification in the form of a JSON file.  The JSON file is named according to the provided trace file but with a “.json” extension.  The JSON file can be passed directly to Spatter in order to report bandwidth (see Section 5).
 
 ## 5	RUNNING THE SPATTER BENCHMARK
 To run Spatter we need to provide a specification of the application’s gather/scatter access patterns.  This can be provided either thru the command line arguments directly or a JSON file can be provided which contain the patterns.  For cases where we have generated the pattern via gs_patterns e.g from application traces, we will typically use the latter approach.  More details on the command line arguments are provided here: https://github.com/hpcgarage/spatter
