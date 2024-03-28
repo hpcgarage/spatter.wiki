@@ -86,7 +86,7 @@ To generate a Spatter pattern specification using gs_patterns we will need to fi
 gs_patterns <roitrace.##.func.bin.gz> <binary>
 ```
 
-Please note, gs_patterns requires the application binary to contain debug symbols.  The output of gs_patterns is a pattern specification in the form of a JSON file.  The JSON file is named according to the provided trace file but with a “.json” extension.  The JSON file can be passed directly to Spatter in order to report bandwidth (see Section 5).
+<b>PLEASE NOTE: gs_patterns requires the application binary to contain debug symbols. </b> The output of gs_patterns is a pattern specification in the form of a JSON file.  The JSON file is named according to the provided trace file but with a “.json” extension.  The JSON file can be passed directly to Spatter in order to report bandwidth (see Section 5).
 
 ## 5	RUNNING THE SPATTER BENCHMARK
 To run Spatter we need to provide a specification of the application’s gather/scatter access patterns.  This can be provided either thru the command line arguments directly or a JSON file can be provided which contain the patterns.  For cases where we have generated the pattern via gs_patterns e.g from application traces, we will typically use the latter approach.  More details on the command line arguments are provided here: https://github.com/hpcgarage/spatter
@@ -132,7 +132,7 @@ These backends can be included when building Spatter and selected at runtime wit
 TODO: Document changes to the workflow related to these other backends. (Pin for example selects 1 thread for instrumentation)
 
 ### 5.4	Spatter Comparisons
-Once we have Spatter results for our base platform, we can then run the same memory access patterns thru Spatter on other platform(s) or architectures and compare just the memory bandwidths between these platforms.  This ensures that the comparisons are truly just the memory bandwidth performance which has been isolated from the application related timing and other variances which could skew the results.
+Once we have Spatter results for our base platform, we can then run the same memory access patterns thru Spatter on another platform(s) or architectures and compare just the memory bandwidths between these platforms.  This ensures that the comparisons are truly just the memory bandwidth performance which has been isolated from the application related timing and other variances which could skew the results.
 
 ### 5.5	Other Memory Benchmarks vs Spatter
 TODO: Discuss comparisons to the STREAM benchmark. https://www.cs.virginia.edu/stream/ 
