@@ -1,7 +1,5 @@
 _Last updated: September 6th, 2024_
 
-_Last updated: September 6th, 2024_
-
 Spatter is a relatively simple benchmark suite, at least from a kernel standpoint. Scatter and Gather are the main benchmark kernels that are used, but there are additional helper files that are needed to add new accelerator or device backends. Here we briefly review the steps to add a new "accelerator" backend called `<newgpu>` starting from the CUDA-based GPU backend.
 
 **NOTE**: We are happy to help you work with a "draft" PR, so please feel free to open one for further discussion.
