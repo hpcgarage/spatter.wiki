@@ -8,7 +8,7 @@ Spatter is a relatively simple benchmark suite, at least from a kernel standpoin
 
 1) Fork the Spatter repo and create a new feature branch on your local repo `git clone <myspatterfork.git> && git checkout -b newgpu`
 1) Add new code for the backend
-1) Update CMake and compiler options to compiler your backend. Test locally.
+1) Update CMake and compiler options to compile your backend. Test locally.
 1) Write and add unit tests for your backend. Use CRNCH RG testbed resources, as needed to test
 1) Update documentation, submit your PR, and work with maintainers to get it merged.
 
