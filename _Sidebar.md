@@ -3,6 +3,7 @@
 
 ## Using Spatter as a Benchmark
 * [Running Spatter](Running-Spatter)
+* [Spatter 2.0 Validation](Spatter-2.0-Validation)
 * [Spatter Standard Suite](Spatter-Standard)
 * [Spatter Application Traces](https://github.com/hpcgarage/spatter/wiki/Using-Traces-with-Spatter)
 * [Performance Validation](Performance-Validation)
