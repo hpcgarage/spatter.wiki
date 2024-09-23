@@ -1,4 +1,4 @@
-# Spatter on ARM 
+# Spatter 1.0 on ARM 
 
 This is the benchmarks for runs on Octavius Rogues Gallery machine at Georgia Tech. All runs are single node.
 
