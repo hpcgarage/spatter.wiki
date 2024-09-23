@@ -1,3 +1,6 @@
+## Spatter-Related Publications
+* [Spatter Publications](Spatter-Publications)
+
 ## Using Spatter as a Benchmark
 * [Running Spatter](Running-Spatter)
 * [Spatter Standard Suite](Spatter-Standard)
