@@ -1866,12 +1866,12 @@ Application Parameters
 
 <details>
 <summary>Configuration for Memory Access Analysis</summary>
-![Configuration](fig/vtune-config-macc.png)
+![Configuration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-config-macc.png)
 </details>
 
 <details>
 <summary>Configuration for Microarchitecture Exploration Analysis</summary>
-![Configuration](fig/vtune-config-ue.png)
+![Configuration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-config-ue.png)
 </details>
 
 ### Gather Kernel
@@ -1908,12 +1908,12 @@ Memory Access
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Memory Access](fig/vtune-macc-scatter-v1.png)
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-scatter-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Memory Access](fig/vtune-macc-scatter-v2.png)
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-scatter-v2.png)
 </details>
 
 <br>
@@ -1922,12 +1922,12 @@ Microarchitecture Exploration
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Microarchitecture Exploration](fig/vtune-ue-scatter-v1.png)
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-scatter-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Microarchitecture Exploration](fig/vtune-ue-scatter-v2.png)
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-scatter-v2.png)
 </details>
 
 ### MultiGather Kernel
