@@ -1866,7 +1866,7 @@ Application Parameters
 
 <details>
 <summary>Configuration for Memory Access Analysis</summary>
-![Configuration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-config-macc.png)
+[[https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-config-macc.png]]
 </details>
 
 <details>
@@ -1880,12 +1880,12 @@ Memory Access
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-gather-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-gather-v2.png)
 </details>
 
 <br>
@@ -1894,12 +1894,12 @@ Microarchitecture Exploration
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-gather-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-gather-v2.png)
 </details>
 
 ### Scatter Kernel
@@ -1936,12 +1936,12 @@ Memory Access
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-multigather-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-multigather-v2.png)
 </details>
 
 <br>
@@ -1950,12 +1950,12 @@ Microarchitecture Exploration
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-multigather-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-multigather-v2.png)
 </details>
 
 ### MultiScatter Kernel
@@ -1964,12 +1964,12 @@ Memory Access
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-multiscatter-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-multiscatter-v2.png)
 </details>
 
 <br>
@@ -1978,12 +1978,12 @@ Microarchitecture Exploration
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-multiscatter-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-multiscatter-v2.png)
 </details>
 
 ### GatherScatter Kernel
@@ -1992,12 +1992,12 @@ Memory Access
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-sg-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Memory Access]()
+![Memory Access](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-macc-sg-v2.png)
 </details>
 
 <br>
@@ -2006,12 +2006,12 @@ Microarchitecture Exploration
 
 <details>
 <summary>Version 1.1 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-sg-v1.png)
 </details>
 
 <details>
 <summary>Version 2 (OpenMP Backend)</summary>
-![Microarchitecture Exploration]()
+![Microarchitecture Exploration](https://raw.githubusercontent.com/wiki/hpcgarage/spatter/fig/vtune-ue-sg-v2.png)
 </details>
 
 ## Current Limitations
