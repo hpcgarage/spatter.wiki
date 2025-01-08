@@ -4,6 +4,9 @@ This page collects publicly available preprints and presentations presented by t
 
 ## 2024
 
+"A Workflow for the Synthesis of Irregular Memory Access Microbenchmarks" [[paper]](https://github.com/hpcgarage/spatter/wiki/pubs/memsys24/sheridan_et_al_scatter_gather_traces_memsys_2024.pdf) 
+- Authors: Kevin Sheridan, Jered Dominguez-Trujillo, Galen Shipman, Patrick Lavin, Christopher Scott, Agustin Vaca Valverde, Richard Vuduc, Jeffrey Young
+
 ## 2023
 
 ## 2020
