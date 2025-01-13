@@ -2,13 +2,10 @@
 
 This page collects publicly available preprints and presentations presented by the Spatter team. 
 
-If you use Spatter 2.0 for your research, we would appreciate if you cite the latest Spatter paper as follows:
+If you use Spatter 2.0 for your research, we would greatly appreciate if you cite the latest Spatter-related paper as follows:
 
-BibTex:
-
-````markdown
 <details>
-  <summary>BibTex</summary>
+  <summary>BibTex Citation (click to expand)</summary>
   
 ```
 @inproceedings{sheridan:2024:workflow_memsys,
@@ -27,23 +24,22 @@ keywords = {Memory systems, Benchmarking, Sparse Algorithms, Workload Analysis},
 series = {MEMSYS '24}
 }
 ```
-  
 </details>
-````  
 
+<details>
+  <summary>Text Citation (click to expand)</summary>
 
-
-Text Citation:
 ```
 Kevin Sheridan, Jered Dominguez-Trujillo, Galen Shipman, Patrick Lavin, Christopher Scott, Agustin Vaca Valverde, Richard Vuduc, and Jeffrey Young. 2024. A Workflow for the Synthesis of Irregular Memory Access Microbenchmarks. In Proceedings of the International Symposium on Memory Systems (MEMSYS '24). Association for Computing Machinery, New York, NY, USA, 219–234. https://doi.org/10.1145/3695794.3695816
 ```
+</details>
 
 ## 2024
 
 "A Workflow for the Synthesis of Irregular Memory Access Microbenchmarks", presented at MEMSYS 2024 [[paper]](https://github.com/hpcgarage/spatter/wiki/pubs/memsys24/sheridan_et_al_scatter_gather_traces_memsys24.pdf) [[slides]](https://github.com/hpcgarage/spatter/wiki/pubs/memsys24/lavin_sheridan_et_al_sg_traces_slides_memsys24.pdf) [[ACM Link]](https://dl.acm.org/doi/10.1145/3695794.3695816) 
 - **Authors:** Kevin Sheridan, Jered Dominguez-Trujillo, Galen Shipman, Patrick Lavin, Christopher Scott, Agustin Vaca Valverde, Richard Vuduc, Jeffrey 
 Young
-- **DOI**: 
+- **DOI**: [10.1145/3695794.3695816](https://doi.org/10.1145/3695794.3695816)
 ## 2023
 
 ## 2020
