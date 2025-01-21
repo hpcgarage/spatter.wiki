@@ -166,3 +166,7 @@ This is a collection of benchmarks and benchmark suites that may be of interest 
 [ParRes: Parallel Research Kernels](https://github.com/ParRes/Kernels)
 
 [RAJAPerf](https://github.com/LLNL/RAJAPerf)
+
+[Mantevo](https://mantevo.github.io/)
+
+[SciML Bench](https://github.com/stfc-sciml/sciml-bench)
