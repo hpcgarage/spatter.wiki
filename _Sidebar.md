@@ -7,7 +7,7 @@
 * [Spatter Standard Suite](Spatter-Standard)
 * [Spatter Application Traces](https://github.com/hpcgarage/spatter/wiki/Using-Traces-with-Spatter)
 * [Performance Validation](Performance-Validation)
-* [Spatter Benchmark Workflow](Spatter-Benchmark-Workflow)
+* [GS Patterns and Spatter Benchmark Workflow](GSPatterns-Spatter-Benchmark-Workflow)
 
 ## Development with Spatter
 * [Spatter Backends](Adding-New-Backends-to-Spatter)
