@@ -1,4 +1,4 @@
-## Spatter Benchmark Workflow
+## GS Patterns and Spatter Benchmark Workflow
 
 #### This document provides an overview of the process to perform memory performance analysis using the Spatter benchmark. The goal is to provide a series of steps for getting a new user up and running with Spatter quickly.
 
