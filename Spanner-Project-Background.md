@@ -1,4 +1,4 @@
-Spatter is a memory benchmark we have used[1](https://dl.acm.org/doi/abs/10.1145/3422575.3422794),[2](https://dl.acm.org/doi/full/10.1145/3695794.3695816) to study how sparse and irregular memory access perform on CPUs and GPUs. In the Spanner project, we seek to enhance the way Spatter represents memory access patterns. 
+Spatter is a memory benchmark we have used [1](https://dl.acm.org/doi/abs/10.1145/3422575.3422794),[2](https://dl.acm.org/doi/full/10.1145/3695794.3695816) to study how sparse and irregular memory access perform on CPUs and GPUs. In the Spanner project, we seek to enhance the way Spatter represents memory access patterns. 
 ### Memory access patterns
 A *memory access pattern* is a trace of the reads and write produced by a program. For instance, it may look something like this:
 ```
