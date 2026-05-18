@@ -101,7 +101,7 @@ I won't include an example here, but we also need to consider how branch instruc
 
 One way to capture all of the information is to collect a Control and Data Flow Graph, or CDFG. You can read up about this data structure and a tool to collect them [in this report](https://www.osti.gov/servlets/purl/1598439). The tool will be available on GitHub in the next couple weeks. 
 
-### RNNs for Graph Generation
+## RNNs for Graph Generation
 
 ### Research Questions
 1. What NN architectures are appropriate for representing CDFGs?
