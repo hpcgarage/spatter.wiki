@@ -8,7 +8,7 @@ W 0x0090
 W 0x0098
 ```
 
-Memory traces can be quite large. Consider a program that runs for 1 second on a 2GHz processor and roughly 1/2 of the instructions access memory. Tracing this program will yield roughly 1e9 memory accesses. Each address is 8 bytes. If we also use 1 byte to store whether it was a read or a write, we will have 9e9 bytes, which is over 8GiB. Of course, compression will help this, but it should be clear that naively tracing entire programs that run for minutes or hours, typically on more than just 1 core, is in feasible, especially considering that the tracing itself slows the program down.
+Memory traces can be quite large. Consider a program that runs for 1 second on a 2GHz processor where roughly 1/2 of the instructions access memory. Tracing this program will yield roughly 1e9 memory accesses. Each address is 8 bytes. If we also use 1 byte to store whether it was a read or a write, we will have 9e9 bytes, or 9GB. Of course, compression will help this, but it should be clear that naively tracing entire programs that run for minutes or hours, typically on more than just 1 core, is infeasible, especially considering that the tracing itself slows the program down.
 
 Nevertheless, we need to collect some traces for the purposes of training a neural network to reproduce them. We need to consider: 
 1. what inputs to the program are appropriate,
