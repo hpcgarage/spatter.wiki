@@ -14,6 +14,8 @@
 * [Compiler Flags for Architectures](Compiler-Flags-for-Different-Architectures)
 * [PAPI Events for Profiling Spatter](Useful-PAPI-Events-for-Profiling-Mini-Apps-with-Traces)
 
+## Spanner Project
+* [Spanner Background](Spanner-Project-Background)
 
 ## Related Work
 * [Architecture Background for Spatter](Architecture-Background)
