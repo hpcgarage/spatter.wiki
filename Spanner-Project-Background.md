@@ -1,4 +1,4 @@
-Spatter is a memory benchmark we have used to study how sparse and irregular memory access perform on CPUs and GPUs. In the Spanner project, we seek to enhance the way Spatter represents memory access patterns. 
+Spatter is a memory benchmark we have used[1](https://dl.acm.org/doi/abs/10.1145/3422575.3422794),[2](https://dl.acm.org/doi/full/10.1145/3695794.3695816) to study how sparse and irregular memory access perform on CPUs and GPUs. In the Spanner project, we seek to enhance the way Spatter represents memory access patterns. 
 ### Memory access patterns
 A *memory access pattern* is a trace of the reads and write produced by a program. For instance, it may look something like this:
 ```
@@ -51,9 +51,9 @@ The 4-tuple representation is somewhat restrictive. We want to address the follo
 
 In this project, we will investigate using LSTMs to create bespoke representations for each trace. I am not an expert in NNs, so take the rest of this section with a grain of salt, and verify for yourself that what I said makes sense. And let me know when I am wrong!
 
-LSTMs are well-suited to compressing sequences. The architecture features a sort of "funnel" where layers get smaller, forcing the NN to identify which features of the input matter. Before the funnel is the "encoder" which transforms an input trace into the compressed or "latent" representation. After the funnel, the "decoder" aims to reproduce the input trace from the latent representation.
+LSTMs are well-suited to compressing sequences. The architecture features a sort of "funnel" where layers get smaller, forcing the NN to identify which features of the input matter. Before the funnel is the *encoder* which transforms an input trace into the compressed or *latent* representation. After the funnel, the *decoder* aims to reproduce the input trace from the latent representation.
 
-Thus, we would like to train such a neural net. Then, we would like to distribute the latent representations as well as the "decoder" portion of the neural net, so that we are able to generate memory access traces for use in benchmarking, or, as we will discuss shortly, simulation.
+We want to train such a neural net. Then, we would like to distribute the latent representations as well as the decoder portion of the neural net, so that we are able to generate memory access traces for use in benchmarking, or, as we will discuss shortly, simulation.
 
 #### Research Questions
 1. What RNN or LSTM architecture is appropriate for the data we have?
