@@ -31,16 +31,16 @@ for(i: 0..length):
   for(j: 0..len(offset))
     read(data[i*delta + offset[j]])
 ```
-This will produce the following memory trace:
+In Spatter, the default data type is a double (8 bytes). This will produce the following memory trace:
 ```
 R 0x0000
-R 0x0008
 R 0x0010
-R 0x0018
 R 0x0020
-R 0x0028
 R 0x0030
-R 0x0038
+R 0x0040
+R 0x0050
+R 0x0060
+R 0x0070
 ```
 
 The 4-tuple representation is somewhat restrictive. We want to address the following restrictions:
