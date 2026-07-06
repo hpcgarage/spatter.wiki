@@ -16,7 +16,7 @@
 
 ## Spanner Project
 * [Spanner Background](Spanner-Project-Background)
-
+* [Spanner Research Questions](Spanner-Research-Questions)
 ## Related Work
 * [Architecture Background for Spatter](Architecture-Background)
 * [Related Benchmarks](Related-Benchmarks)
